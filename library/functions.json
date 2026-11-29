@@ -55,6 +55,7 @@
     "skill": {
       "workflow-graph": "Trace source-backed workflow steps and publish numbered, navigable Graphviz diagrams.",
       "sage-explain": "Explain an implementation or result from first principles.",
+      "sage-writing": "Write clear, direct human prose and UI copy without AI typography tells or filler.",
       "sage-overnight": "Run an extended investigation with checkpoints and stopping conditions.",
       "sage-pdf-editing": "Apply localized PDF changes and verify the rendered result.",
       "sage-web-scraping": "Collect web data with bounded requests and validate the extracted records."

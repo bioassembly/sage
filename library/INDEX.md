@@ -81,6 +81,7 @@
 | --- | --- | --- | --- | --- | --- |
 | Skill | [workflow-graph](skills/workflow-graph/SKILL.md) | Trace source-backed workflow steps and publish numbered, navigable Graphviz diagrams. | Catalog | Catalog | Catalog |
 | Skill | [sage-explain](skills/sage-explain/SKILL.md) | Explain an implementation or result from first principles. | Catalog | Catalog | Catalog |
+| Skill | [sage-writing](skills/sage-writing/SKILL.md) | Write clear, direct human prose and UI copy without AI typography tells or filler. | Core | Core | Core |
 | Skill | [sage-overnight](skills/sage-overnight/SKILL.md) | Run an extended investigation with checkpoints and stopping conditions. | Catalog | Catalog | Catalog |
 | Skill | [sage-pdf-editing](skills/sage-pdf-editing/SKILL.md) | Apply localized PDF changes and verify the rendered result. | Catalog | Catalog | Catalog |
 | Skill | [sage-web-scraping](skills/sage-web-scraping/SKILL.md) | Collect web data with bounded requests and validate the extracted records. | Catalog | Catalog | Catalog |

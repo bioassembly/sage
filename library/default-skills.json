@@ -2,7 +2,8 @@
   "core": [
     "agentic-coding",
     "checkpoint",
-    "ponytail"
+    "ponytail",
+    "sage-writing"
   ],
   "catalog": [
     "token-efficiency",
