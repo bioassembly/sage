@@ -48,6 +48,7 @@
   {"id": "plot-data", "prompt": "Make a volcano plot of these measurements.", "expect": ["statistical-data-visualization"]},
   {"id": "unrelated-figure", "files": ["analysis.qmd"], "prompt": "Fix a typo in the README.", "expect": []},
   {"id": "git-commit", "prompt": "Commit these changes.", "expect": ["sage-git-commit"]},
+  {"id": "git-reword", "prompt": "Fix the commit message history as well.", "expect": ["sage-git-commit"]},
   {"id": "passive-variant-tools", "files": [".semgrep.yml"], "prompt": "Fix a typo in the README.", "expect": []},
   {"id": "artifact-triage", "prompt": "Inspect the binary format of this artifact.", "expect": ["sage-binary-inspection"]},
   {"id": "case-catalog-reason", "prompt": "Explain why this label exists.", "expect": []},

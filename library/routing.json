@@ -194,7 +194,8 @@
     "patterns": [
       "^\\s*(?:please\\s+)?(?:git\\s+)?(?:commit|push|stage)\\b[^\\n.!?]{0,50}\\b(?:changes|repo|branch|to origin|to github|this|everything)\\b",
       "^\\s*(?:please\\s+)?(?:git\\s+)?commit\\s+and\\s+push\\b",
-      "^\\s*(?:please\\s+)?write a commit message\\b"
+      "^\\s*(?:please\\s+)?write a commit message\\b",
+      "\\b(?:audit|fix|reword|rewrite|standardize)\\b[^\\n.!?]{0,30}\\bcommit (?:messages?|history)\\b"
     ],
     "invocation_aliases": [
       "git-commit-convention"
