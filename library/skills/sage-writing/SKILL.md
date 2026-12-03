@@ -15,7 +15,8 @@ Write like a clear, direct human editor. Apply these rules across documentation,
 
 ## Plain language and restraint
 
-- Prefer everyday words over opaque jargon (for example, write "data source" or "source-checked" rather than "provenance").
+- Avoid opaque AI-style jargon, especially "provenance" and "governance". Use plain everyday words for what you actually mean (for example, write "data source", "origin", or "source-checked" instead of "provenance"; write "review rules", "approval process", "safety rules", or "oversight" instead of "governance").
+- Avoid using "evidence" as a catch-all, especially in repeated headings and interface labels. Name what the reader will see, such as a study, source, citation, assay result, or database record. Use "evidence" where it has a precise technical meaning.
 - Describe what a page, library, or tool is rather than writing step-by-step instructions for obvious controls.
 - Cut redundant disclaimers, decorative KPI cards, cryptic counts without context, and repeated caveats in footers or heroes when a linked policy page already covers them.
 - Keep necessary caveats short and inline (such as a brief parenthetical with a link) instead of stacking extra sentences.
