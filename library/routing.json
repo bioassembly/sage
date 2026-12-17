@@ -223,6 +223,18 @@
       "skill-evaluation"
     ]
   },
+  "sage-logo-creation": {
+    "category": "design",
+    "summary": "Logo brainstorming, golden-ratio geometry, optical SVG craft, audit and responsive icon kits",
+    "patterns": [
+      "\\b(?:brainstorm|create|design|make|generate|craft|build|redesign|refresh|critique|audit|review|export)\\b[^\\n.!?]{0,55}\\b(?:logos?|logotypes?|wordmarks?|monograms?|brand marks?|app icons?|favicons?)\\b",
+      "\\b(?:logo|brand mark|wordmark|monogram)\\s+(?:ideas?|concepts?|directions?|brainstorm(?:ing)?|design|creation|redesign|critique|audit|guidelines|kit|lockups?)\\b"
+    ],
+    "invocation_aliases": [
+      "logo-creation",
+      "logo-design"
+    ]
+  },
   "sage-overnight": {
     "category": "research",
     "summary": "Unattended deep exploration with verified findings logs",

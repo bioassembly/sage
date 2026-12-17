@@ -80,6 +80,7 @@
 | Type | Capability | Use it for | Codex | OpenCode | Antigravity |
 | --- | --- | --- | --- | --- | --- |
 | Skill | [workflow-graph](skills/workflow-graph/SKILL.md) | Trace source-backed workflow steps and publish numbered, navigable Graphviz diagrams. | Catalog | Catalog | Catalog |
+| Skill | [sage-logo-creation](skills/sage-logo-creation/SKILL.md) | Brainstorm, construct, optically refine, audit and export original SVG logos, brand marks and responsive icon kits. | Catalog | Catalog | Catalog |
 | Skill | [sage-explain](skills/sage-explain/SKILL.md) | Explain an implementation or result from first principles. | Catalog | Catalog | Catalog |
 | Skill | [sage-writing](skills/sage-writing/SKILL.md) | Write clear, direct human prose and UI copy without AI typography tells or filler. | Core | Core | Core |
 | Skill | [sage-overnight](skills/sage-overnight/SKILL.md) | Run an extended investigation with checkpoints and stopping conditions. | Catalog | Catalog | Catalog |

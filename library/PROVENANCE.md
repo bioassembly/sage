@@ -19,4 +19,6 @@ SAGE maintains its profile-aware workflows and the plain-language scientific rev
 
 The workflow graph skill and renderer are maintained here under the repository license. The SangerAnalyst API diagrams informed the overview, detail views and offline navigation. Rendering tests cover both the SAGE diagrams and an independent example project.
 
+The logo creation skill (`skills/sage-logo-creation`) and its pure-stdlib geometry, audit and stress-test helpers are maintained here under the repository license. Its design workflow and automated checks were informed by reviewed MIT-licensed skills (`kaankiziltug/logo-design-skill@e9eaddc`, `nextlevelbuilder/ui-ux-pro-max-skill@81926e8`, `sickn33/agentic-awesome-skills@9e05ce6`, `Nutlope/hallmark@04977e1`, and `mankidev/antialgorithm@573a3f0`) alongside classical corporate identity practice.
+
 When adding or updating an external package, record its source, revision, license, upstream file hashes and any local patches in the appropriate manifest. Retain required notices with the package.

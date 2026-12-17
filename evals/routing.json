@@ -62,5 +62,10 @@
   {"id": "retired-design-skill", "prompt": "/codebase-design", "expect": ["sage-design"]},
   {"id": "retired-debugging-skill", "prompt": "$systematic-debugging", "expect": ["sage-debug"]},
   {"id": "trace-boundaries", "prompt": "Trace the failure across services.", "expect": ["sage-debug"]},
-  {"id": "deepen-module", "prompt": "Deepen these modules in the order service.", "expect": ["sage-design"]}
+  {"id": "deepen-module", "prompt": "Deepen these modules in the order service.", "expect": ["sage-design"]},
+  {"id": "logo-brainstorm", "prompt": "Help me brainstorm logo concepts for our developer tool.", "expect": ["sage-logo-creation"]},
+  {"id": "logo-create", "prompt": "Design a minimal geometric brand mark and favicon in SVG.", "expect": ["sage-logo-creation"]},
+  {"id": "logo-critique", "prompt": "Critique this wordmark and audit its 16px legibility.", "expect": ["sage-logo-creation"]},
+  {"id": "logo-alias", "prompt": "Use $logo-creation to build an app icon.", "expect": ["sage-logo-creation"]},
+  {"id": "logo-path-mention", "prompt": "Fix the broken image path for public/logo.svg in the navbar.", "expect": []}
 ]
