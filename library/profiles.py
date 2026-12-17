@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-CLIENTS = ('codex', 'opencode', 'antigravity')
+CLIENTS = ('codex', 'opencode', 'antigravity', 'claude')
 
 
 def read(path):
@@ -26,9 +26,9 @@ def profile(client, root=ROOT):
 
 def native_mcp(client, spec):
     if 'url' in spec:
-        body = {'url': spec['url']}
+        body = {'type': 'http', 'url': spec['url']} if client == 'claude' else {'url': spec['url']}
     else:
-        context = 'agent' if client == 'opencode' else client
+        context = {'opencode': 'agent', 'claude': 'claude-code'}.get(client, client)
         command = [arg.replace('{context}', context) for arg in spec['command']]
         body = {'command': command} if client == 'opencode' else {'command': command[0], 'args': command[1:]}
         if 'env' in spec:
@@ -38,7 +38,25 @@ def native_mcp(client, spec):
     elif client == 'codex':
         body.update(startup_timeout_sec=spec['startup_seconds'], tool_timeout_sec=spec['tool_seconds'],
                     omit_tools_from=['direct'])
+    elif client == 'claude':
+        body['timeout'] = 1000 * spec['tool_seconds']
     return body
+
+
+def claude_lsp(names, catalog, languages):
+    """Claude Code plugin LSP entries. Claude Code gives each file extension to one server."""
+    entries, owners = {}, {}
+    for name in names:
+        spec = catalog[name]
+        for extension in spec['extensions']:
+            if extension not in languages:
+                raise ValueError(f'{name}: add a language ID for {extension} in clients/claude/languages.json')
+            if extension in owners:
+                raise ValueError(f'{name} and {owners[extension]} both claim {extension}; Claude Code uses one server per extension')
+            owners[extension] = name
+        entries[name] = {'command': spec['command'][0], 'args': spec['command'][1:],
+                         'extensionToLanguage': {ext: languages[ext] for ext in spec['extensions']}}
+    return entries
 
 
 def selected(names, available, field):
@@ -115,6 +133,9 @@ def native_config(client, plan, root=ROOT):
         return {'mcpServers': mcp}
     if client == 'codex':
         return {'mcp_servers': mcp}
+    if client == 'claude':
+        return {'mcpServers': mcp, 'lspServers': claude_lsp(
+            plan['lsp'], read(library / 'lsp/servers.json'), read(root / 'clients/claude/languages.json'))}
     config = read(root / 'clients/opencode/defaults.json')
     catalog = read(library / 'lsp/servers.json')
     config['lsp'] = {name: {key: catalog[name][key] for key in ('command', 'extensions')} for name in plan['lsp']}
@@ -130,6 +151,8 @@ def validate(clients=CLIENTS, root=ROOT):
         routing(plan, library)
         selected(plan['mcp'] + plan['optional_mcp'], read(library / 'mcp/servers.json'), 'MCP')
         selected(plan['lsp'], read(library / 'lsp/servers.json'), 'LSP')
+        if client == 'claude':
+            native_config(client, plan, root)
 
 
 def check_registrations(kind, entries):

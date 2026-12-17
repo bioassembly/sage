@@ -80,6 +80,8 @@ def main():
         if client == 'codex':
             overrides = ['--codex-home', home / '.codex', '--skills-dir', home / '.agents/skills'] if home else []
             run([sys.executable, ROOT / 'clients/codex/installer.py', 'doctor', *overrides])
+        elif client == 'claude':
+            run([sys.executable, ROOT / 'clients/claude/installer.py', 'doctor', *(['--home', home] if home else [])])
         else:
             home = (home or Path.home()).expanduser().resolve()
             target = home / ('.config/opencode' if client == 'opencode' else '.gemini/config')
@@ -99,7 +101,7 @@ def main():
         if args.check and missing:
             raise ValueError(f'Missing selected language servers: {", ".join(missing)}')
     else:
-        entry = ([ROOT / 'clients/codex/installer.py', 'install'] if client == 'codex' else
+        entry = ([ROOT / f'clients/{client}/installer.py', 'install'] if client in ('codex', 'claude') else
                  [ROOT / 'library/scripts/install_client.py', '--client', client])
         if native[:1] == ['--']:
             native = native[1:]

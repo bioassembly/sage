@@ -149,7 +149,8 @@ class ProfileTests(unittest.TestCase):
                 continue
             with self.subTest(client=client), tempfile.TemporaryDirectory(prefix='sage upgrade ') as tmp:
                 home = Path(tmp)
-                target = home / {'codex': '.codex', 'opencode': '.config/opencode', 'antigravity': '.gemini/config'}[client]
+                target = home / {'codex': '.codex', 'opencode': '.config/opencode', 'antigravity': '.gemini/config',
+                                 'claude': '.claude'}[client]
                 skill_dir = home / '.agents/skills' if client == 'codex' else target / 'skills'
                 skill_dir.mkdir(parents=True)
                 old = home / 'old standalone' / 'ponytail'
@@ -160,8 +161,10 @@ class ProfileTests(unittest.TestCase):
                 latest = target / 'sage/latest.json'
                 latest.parent.mkdir(parents=True)
                 latest.write_text(json.dumps({str(link): client_state.fingerprint(client_state.snapshot(link))}))
-                installed_config = target / {'codex': 'config.toml', 'opencode': 'opencode.json', 'antigravity': 'mcp_config.json'}[client]
-                original = 'model_reasoning_effort = "high"\n' if client == 'codex' else '{"mcpServers":{}}\n' if client == 'antigravity' else '{"model":"keep/my-model"}\n'
+                installed_config = target / {'codex': 'config.toml', 'opencode': 'opencode.json', 'antigravity': 'mcp_config.json',
+                                             'claude': 'CLAUDE.md'}[client]
+                original = {'codex': 'model_reasoning_effort = "high"\n', 'antigravity': '{"mcpServers":{}}\n',
+                            'claude': 'Personal note.\n'}.get(client, '{"model":"keep/my-model"}\n')
                 installed_config.write_text(original)
                 cli = [sys.executable, ROOT / 'sage.py', 'install', client, '--home', home]
                 subprocess.run(cli + ['--dry-run'], check=True, capture_output=True)
@@ -179,8 +182,9 @@ class ProfileTests(unittest.TestCase):
                 self.assertTrue((catalog / 'workflow-graph/SKILL.md').samefile(ROOT / 'library/skills/workflow-graph/SKILL.md'))
                 self.assertFalse((skill_dir / 'workflow-graph').exists())
                 self.assertEqual(len(list(catalog.glob('*/SKILL.md'))), len(profiles.profile(client)['catalog']))
-                if client in ('antigravity', 'codex'):
-                    hook = target / ('plugins/sage-skill-router/route_skills.py' if client == 'antigravity' else 'sage/route_skills.py')
+                if client != 'opencode':
+                    hook = target / {'antigravity': 'plugins/sage-skill-router/route_skills.py', 'codex': 'sage/route_skills.py',
+                                     'claude': 'skills/sage/route_skills.py'}[client]
                     project = home / 'project'
                     project.mkdir()
                     (project / 'example.dot').write_text('digraph { a -> b }')

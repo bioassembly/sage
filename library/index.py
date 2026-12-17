@@ -22,9 +22,9 @@ def availability(kind, name, plan, client):
     if kind == 'tool':
         if name == 'token-audit':
             return 'Manual' if client == 'codex' else '—'
-        return 'Optional'
+        return 'Optional' if client != 'claude' else '—'
     if kind == 'lsp':
-        return ('Native' if client == 'opencode' else 'Provision') if name in plan['lsp'] else '—'
+        return ('Native' if client in ('opencode', 'claude') else 'Provision') if name in plan['lsp'] else '—'
     if kind == 'mcp':
         return 'Default' if name in plan['mcp'] else 'Optional' if name in plan['optional_mcp'] else '—'
     return 'Core' if name in plan['core'] else 'Catalog' if name in plan['catalog'] else '—'
@@ -76,7 +76,7 @@ def render(root=profiles.ROOT, query='', client=None):
         '- **Explicit** skills require a direct request.',
         '- **Default** MCP servers are selected at install.',
         '- **Optional** entries require an explicit opt-in.',
-        '- **Native** LSP entries have an OpenCode registration.',
+        '- **Native** LSP entries have an OpenCode or Claude Code registration.',
         '- **Provision** means SAGE can install the executable for that profile.',
         '- **Manual** entries are read or run on request.',
         '- A dash (**—**) means the profile omits that capability.',
@@ -88,7 +88,7 @@ def render(root=profiles.ROOT, query='', client=None):
         anchor = re.sub(r'[^a-z0-9 -]', '', group.lower()).replace(' ', '-')
         lines.append(f'- [{group}](#{anchor})')
     for group, entries in groups.items():
-        headings = ['Type', 'Capability', 'Use it for', *[{'codex': 'Codex', 'opencode': 'OpenCode', 'antigravity': 'Antigravity'}[c] for c in clients]]
+        headings = ['Type', 'Capability', 'Use it for', *[{'codex': 'Codex', 'opencode': 'OpenCode', 'antigravity': 'Antigravity', 'claude': 'Claude Code'}[c] for c in clients]]
         lines += ['', f'## {group}', '', '| ' + ' | '.join(headings) + ' |', '| ' + ' | '.join(['---'] * len(headings)) + ' |', *entries]
     return '\n'.join(lines) + '\n'
 

@@ -1,0 +1,19 @@
+{
+  "mcp": [
+    "context7"
+  ],
+  "optional_mcp": [
+    "deepwiki",
+    "serena",
+    "rea"
+  ],
+  "lsp": [
+    "pyright",
+    "bash",
+    "yaml",
+    "json",
+    "typescript",
+    "php",
+    "marksman"
+  ]
+}

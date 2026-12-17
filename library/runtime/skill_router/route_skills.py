@@ -27,6 +27,12 @@ def resolve_catalog_dir(script_path: Path, client: str) -> Path:
     if env:
         return Path(env)
     script_abs = Path(os.path.abspath(str(script_path)))
+    if client == 'claude':
+        # Installed as ~/.claude/skills/sage/route_skills.py, a plugin beside the native skills.
+        candidate = script_abs.parents[2] / 'skills-catalog'
+        if candidate.is_dir():
+            return candidate
+        return Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude') / 'skills-catalog'
     if client == 'antigravity':
         candidate = script_abs.parents[2] / 'skills-catalog'
         if candidate.is_dir():
@@ -266,9 +272,14 @@ def route_hook(payload: dict, client: str, prompt_only: bool, script_path: Path)
     roots = [Path(p) for p in raw_roots if isinstance(p, str) and p]
     workspace = digest(sorted({str(p) for p in roots}))
     prompt_text = common.get('lastUserInput') or payload.get('prompt') or payload.get('user_prompt') or ''
+    if client == 'claude':
+        # Plugin commands arrive as /sage:<name>; route them like a direct /<name> request.
+        prompt_text = re.sub(r'^(\s*)/sage:', r'\1/', prompt_text)
     prompt_skills, explicit = select_prompt(prompt_text, rules)
     active = prompt_skills if prompt_text else previous_active
     turn = payload.get('turn_id') or common.get('turnId')
+    if not turn and client == 'claude' and prompt_only:
+        turn = time.time_ns()  # Claude Code runs this hook once per submitted prompt.
     previous_request = state_data.get('request')
     request = previous_request
     if prompt_text:
@@ -298,7 +309,7 @@ def route_hook(payload: dict, client: str, prompt_only: bool, script_path: Path)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--client', choices=['antigravity', 'codex'], default='antigravity')
+    parser.add_argument('--client', choices=['antigravity', 'codex', 'claude'], default='antigravity')
     parser.add_argument('--prompt', action='store_true')
     args = parser.parse_args()
     raw = sys.stdin.read().strip()
