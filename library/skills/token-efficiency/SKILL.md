@@ -5,7 +5,8 @@ description: Diagnose excessive token usage or reduce context overhead in a harn
 
 Measure before changing behavior. Use the client's available session metrics.
 For Codex, the [local audit script](../../scripts/token_audit.py) summarizes usage
-without exposing prompt contents. In each client, distinguish input, cached input,
+without exposing prompt contents. In Claude Code, `/context` shows what fills the
+window and `claude plugin details NAME` estimates a plugin's always-on cost. In each client, distinguish input, cached input,
 output, and reasoning when reported. Avoid double-counting cumulative events.
 Preserve the user's model and reasoning level unless they request a change.
 Target unnecessary work: repeated retrieval, large unfiltered outputs, duplicate

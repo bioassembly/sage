@@ -10,79 +10,80 @@ section:target{outline:2px solid #237969}section p{max-width:70ch}
 :focus-visible{outline:3px solid #b14d11;outline-offset:3px}
 @media print{body{background:white}nav,footer{display:none}section{break-inside:avoid}.figure svg{min-width:0}}
 </style><main><h1>SAGE architecture</h1><p>Start at step 1 in each view. Letters share a stage. Follow the arrow labels to choose a branch.</p><nav aria-label="Workflow views"><a href="#overview">View 1 · From profile to native session</a> <a href="#selection">View 2 · Select capabilities by purpose</a> <a href="#activation">View 3 · Install, upgrade and restore</a> <a href="#routing">View 4 · Discover skills during a session</a> <a href="#language-tools">View 5 · Use MCP services and language servers</a></nav>
-<section id="overview" tabindex="-1"><h2>View 1 · From profile to native session</h2><p>Choose the client you want to use. The profile and library are both inputs to installation. Once the client starts, follow the skill path, the tool path or both, according to the task.</p><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="598pt" height="503pt" viewBox="0.00 0.00 597.68 502.68" aria-label="Choose the client you want to use. The profile and library are both inputs to installation. Once the client starts, follow the skill path, the tool path or both, according to the task." role="group">
-<g id="overview--graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 486.84)">
+<section id="overview" tabindex="-1"><h2>View 1 · From profile to native session</h2><p>Choose the client you want to use. The profile and library are both inputs to installation. Once the client starts, follow the skill path, the tool path or both, according to the task.</p><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="597pt" height="552pt" viewBox="0.00 0.00 597.00 552.00" aria-label="Choose the client you want to use. The profile and library are both inputs to installation. Once the client starts, follow the skill path, the tool path or both, according to the task." role="group">
+<g id="overview--graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 536.02)">
 <title>overview</title>
-<polygon fill="white" stroke="transparent" points="-15.84,15.84 -15.84,-486.84 581.84,-486.84 581.84,15.84 -15.84,15.84" />
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-536.02 581.57,-536.02 581.57,15.84 -15.84,15.84" />
 
 <g id="overview--edge1" class="edge">
 <title>choose-&gt;profile</title>
-<path fill="none" stroke="#63818b" d="M240.92,-424.89C223.49,-413.58 202.16,-399.74 183.95,-387.92" />
-<polygon fill="#63818b" stroke="#63818b" points="185.11,-385.76 177.91,-384 182.44,-389.87 185.11,-385.76" />
-<text text-anchor="middle" x="247.5" y="-402" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">profile input</text>
+<path fill="none" stroke="#63818b" d="M232.61,-453.01C216.83,-441.05 199.09,-427.61 183.72,-415.95" />
+<polygon fill="#63818b" stroke="#63818b" points="185.55,-414.27 178.49,-411.99 182.59,-418.17 185.55,-414.27" />
+<text xml:space="preserve" text-anchor="middle" x="239.62" y="-428.9" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">profile input</text>
 </g>
 
 <g id="overview--edge2" class="edge">
 <title>choose-&gt;lib</title>
-<path fill="none" stroke="#63818b" d="M309.34,-424.89C326.91,-413.58 348.4,-399.74 366.74,-387.92" />
-<polygon fill="#63818b" stroke="#63818b" points="368.28,-389.85 372.84,-384 365.62,-385.73 368.28,-389.85" />
-<text text-anchor="middle" x="378.5" y="-402" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">shared input</text>
+<path fill="none" stroke="#63818b" d="M319.12,-453.01C334.9,-441.05 352.64,-427.61 368.01,-415.95" />
+<polygon fill="#63818b" stroke="#63818b" points="369.14,-418.17 373.24,-411.99 366.18,-414.27 369.14,-418.17" />
+<text xml:space="preserve" text-anchor="middle" x="383.47" y="-428.9" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">shared input</text>
 </g>
 
 <g id="overview--edge3" class="edge">
 <title>profile-&gt;resolve</title>
-<path fill="none" stroke="#63818b" d="M178.08,-337.89C195.51,-326.58 216.84,-312.74 235.05,-300.92" />
-<polygon fill="#63818b" stroke="#63818b" points="236.56,-302.87 241.09,-297 233.89,-298.76 236.56,-302.87" />
-<text text-anchor="middle" x="240.5" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">selection</text>
+<path fill="none" stroke="#63818b" d="M180.04,-359.88C196.38,-348.44 215.91,-334.76 233,-322.8" />
+<polygon fill="#63818b" stroke="#63818b" points="234.09,-325.02 238.42,-319 231.28,-321.01 234.09,-325.02" />
+<text xml:space="preserve" text-anchor="middle" x="239.77" y="-335.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">selection</text>
 </g>
 
 <g id="overview--edge4" class="edge">
 <title>lib-&gt;resolve</title>
-<path fill="none" stroke="#63818b" d="M372.66,-337.89C355.09,-326.58 333.6,-312.74 315.26,-300.92" />
-<polygon fill="#63818b" stroke="#63818b" points="316.38,-298.73 309.16,-297 313.72,-302.85 316.38,-298.73" />
-<text text-anchor="middle" x="374" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">definitions</text>
+<path fill="none" stroke="#63818b" d="M371.14,-359.88C354.56,-348.44 334.73,-334.76 317.38,-322.8" />
+<polygon fill="#63818b" stroke="#63818b" points="319.01,-320.95 311.86,-318.99 316.23,-324.98 319.01,-320.95" />
+<text xml:space="preserve" text-anchor="middle" x="374.27" y="-335.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">definitions</text>
 </g>
 
 <g id="overview--edge5" class="edge">
 <title>resolve-&gt;install</title>
-<path fill="none" stroke="#63818b" d="M275,-250.9C275,-243.49 275,-235.11 275,-227.24" />
-<polygon fill="#63818b" stroke="#63818b" points="277.45,-227.2 275,-220.2 272.55,-227.2 277.45,-227.2" />
+<path fill="none" stroke="#63818b" d="M274.87,-266.83C274.87,-259.97 274.87,-252.41 274.87,-245.15" />
+<polygon fill="#63818b" stroke="#63818b" points="277.32,-245.35 274.87,-238.35 272.42,-245.35 277.32,-245.35" />
 </g>
 
 <g id="overview--edge6" class="edge">
 <title>install-&gt;session</title>
-<path fill="none" stroke="#63818b" d="M275,-173.67C275,-163.52 275,-151.37 275,-140.48" />
-<polygon fill="#63818b" stroke="#63818b" points="277.45,-140.18 275,-133.18 272.55,-140.18 277.45,-140.18" />
-<text text-anchor="middle" x="291.5" y="-151" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">restart</text>
+<path fill="none" stroke="#63818b" d="M274.87,-185.81C274.87,-175.4 274.87,-163.1 274.87,-151.91" />
+<polygon fill="#63818b" stroke="#63818b" points="277.32,-152.15 274.87,-145.15 272.42,-152.15 277.32,-152.15" />
+<text xml:space="preserve" text-anchor="middle" x="290.99" y="-161.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">restart</text>
 </g>
 
 <g id="overview--edge7" class="edge">
 <title>session-&gt;skills</title>
-<path fill="none" stroke="#63818b" d="M237.02,-86.89C217.42,-75.48 193.4,-61.49 173,-49.61" />
-<polygon fill="#63818b" stroke="#63818b" points="174.07,-47.4 166.79,-46 171.61,-51.64 174.07,-47.4" />
-<text text-anchor="middle" x="243.5" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">skills needed</text>
+<path fill="none" stroke="#63818b" d="M235.36,-92.54C216.85,-81 194.69,-67.18 175.38,-55.14" />
+<polygon fill="#63818b" stroke="#63818b" points="176.93,-53.22 169.69,-51.59 174.33,-57.38 176.93,-53.22" />
+<text xml:space="preserve" text-anchor="middle" x="242.86" y="-68.53" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">skills needed</text>
 </g>
 
 <g id="overview--edge8" class="edge">
 <title>session-&gt;tools</title>
-<path fill="none" stroke="#63818b" d="M313.24,-86.89C332.97,-75.48 357.16,-61.49 377.7,-49.61" />
-<polygon fill="#63818b" stroke="#63818b" points="379.12,-51.63 383.95,-46 376.67,-47.38 379.12,-51.63" />
-<text text-anchor="middle" x="389" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">tools needed</text>
+<path fill="none" stroke="#63818b" d="M314.65,-92.54C333.27,-81 355.59,-67.18 375.03,-55.14" />
+<polygon fill="#63818b" stroke="#63818b" points="376.1,-57.36 380.77,-51.59 373.52,-53.19 376.1,-57.36" />
+<text xml:space="preserve" text-anchor="middle" x="388.67" y="-68.53" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">tools needed</text>
 </g>
 
 <g id="overview--node1" class="node">
 <title>choose</title>
-<path fill="#d7eee6" stroke="#52737d" stroke-width="1.2" d="M382,-471C382,-471 168,-471 168,-471 162,-471 156,-465 156,-459 156,-459 156,-437 156,-437 156,-431 162,-425 168,-425 168,-425 382,-425 382,-425 388,-425 394,-431 394,-437 394,-437 394,-459 394,-459 394,-465 388,-471 382,-471" />
-<text text-anchor="middle" x="275" y="-451.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">1 · Choose a client</text>
-<text text-anchor="middle" x="275" y="-437.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Codex, OpenCode or Antigravity</text>
+<path fill="#d7eee6" stroke="#52737d" stroke-width="1.2" d="M375.86,-520.18C375.86,-520.18 175.88,-520.18 175.88,-520.18 169.88,-520.18 163.88,-514.18 163.88,-508.18 163.88,-508.18 163.88,-465.4 163.88,-465.4 163.88,-459.4 169.88,-453.4 175.88,-453.4 175.88,-453.4 375.86,-453.4 375.86,-453.4 381.86,-453.4 387.86,-459.4 387.86,-465.4 387.86,-465.4 387.86,-508.18 387.86,-508.18 387.86,-514.18 381.86,-520.18 375.86,-520.18" />
+<text xml:space="preserve" text-anchor="middle" x="275.87" y="-499.19" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">1 · Choose a client</text>
+<text xml:space="preserve" text-anchor="middle" x="275.87" y="-482.69" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Codex, OpenCode, Antigravity</text>
+<text xml:space="preserve" text-anchor="middle" x="275.87" y="-466.19" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">or Claude Code</text>
 </g>
 
 <g id="overview--node2" class="node">
 <title>profile</title>
 <g id="overview--a_node2"><a xlink:href="#selection" xlink:title="2a · Read its profile\nCore, catalog, MCP and LSP" target="_top">
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M236,-384C236,-384 52,-384 52,-384 46,-384 40,-378 40,-372 40,-372 40,-350 40,-350 40,-344 46,-338 52,-338 52,-338 236,-338 236,-338 242,-338 248,-344 248,-350 248,-350 248,-372 248,-372 248,-378 242,-384 236,-384" />
-<text text-anchor="middle" x="144" y="-364.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2a · Read its profile</text>
-<text text-anchor="middle" x="144" y="-350.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Core, catalog, MCP and LSP</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M236.61,-410.65C236.61,-410.65 53.12,-410.65 53.12,-410.65 47.12,-410.65 41.12,-404.65 41.12,-398.65 41.12,-398.65 41.12,-372.37 41.12,-372.37 41.12,-366.37 47.12,-360.37 53.12,-360.37 53.12,-360.37 236.61,-360.37 236.61,-360.37 242.61,-360.37 248.61,-366.37 248.61,-372.37 248.61,-372.37 248.61,-398.65 248.61,-398.65 248.61,-404.65 242.61,-410.65 236.61,-410.65" />
+<text xml:space="preserve" text-anchor="middle" x="144.87" y="-389.66" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2a · Read its profile</text>
+<text xml:space="preserve" text-anchor="middle" x="144.87" y="-373.16" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Core, catalog, MCP and LSP</text>
 </a>
 </g>
 </g>
@@ -90,9 +91,9 @@ section:target{outline:2px solid #237969}section p{max-width:70ch}
 <g id="overview--node3" class="node">
 <title>lib</title>
 <g id="overview--a_node3"><a xlink:href="#selection" xlink:title="2b · Read the library\nPackages, rules and server definitions" target="_top">
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M533.5,-384C533.5,-384 280.5,-384 280.5,-384 274.5,-384 268.5,-378 268.5,-372 268.5,-372 268.5,-350 268.5,-350 268.5,-344 274.5,-338 280.5,-338 280.5,-338 533.5,-338 533.5,-338 539.5,-338 545.5,-344 545.5,-350 545.5,-350 545.5,-372 545.5,-372 545.5,-378 539.5,-384 533.5,-384" />
-<text text-anchor="middle" x="407" y="-364.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2b · Read the library</text>
-<text text-anchor="middle" x="407" y="-350.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Packages, rules and server definitions</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M533.11,-410.65C533.11,-410.65 280.62,-410.65 280.62,-410.65 274.62,-410.65 268.62,-404.65 268.62,-398.65 268.62,-398.65 268.62,-372.37 268.62,-372.37 268.62,-366.37 274.62,-360.37 280.62,-360.37 280.62,-360.37 533.11,-360.37 533.11,-360.37 539.11,-360.37 545.11,-366.37 545.11,-372.37 545.11,-372.37 545.11,-398.65 545.11,-398.65 545.11,-404.65 539.11,-410.65 533.11,-410.65" />
+<text xml:space="preserve" text-anchor="middle" x="406.87" y="-389.66" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2b · Read the library</text>
+<text xml:space="preserve" text-anchor="middle" x="406.87" y="-373.16" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Packages, rules and server definitions</text>
 </a>
 </g>
 </g>
@@ -100,9 +101,9 @@ section:target{outline:2px solid #237969}section p{max-width:70ch}
 <g id="overview--node4" class="node">
 <title>resolve</title>
 <g id="overview--a_node4"><a xlink:href="#selection" xlink:title="3 · Resolve the selection\nValidate names, rules and tool pins" target="_top">
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M392.5,-297C392.5,-297 157.5,-297 157.5,-297 151.5,-297 145.5,-291 145.5,-285 145.5,-285 145.5,-263 145.5,-263 145.5,-257 151.5,-251 157.5,-251 157.5,-251 392.5,-251 392.5,-251 398.5,-251 404.5,-257 404.5,-263 404.5,-263 404.5,-285 404.5,-285 404.5,-291 398.5,-297 392.5,-297" />
-<text text-anchor="middle" x="275" y="-277.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3 · Resolve the selection</text>
-<text text-anchor="middle" x="275" y="-263.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Validate names, rules and tool pins</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M392.48,-317.62C392.48,-317.62 157.25,-317.62 157.25,-317.62 151.25,-317.62 145.25,-311.62 145.25,-305.62 145.25,-305.62 145.25,-279.34 145.25,-279.34 145.25,-273.34 151.25,-267.34 157.25,-267.34 157.25,-267.34 392.48,-267.34 392.48,-267.34 398.48,-267.34 404.48,-273.34 404.48,-279.34 404.48,-279.34 404.48,-305.62 404.48,-305.62 404.48,-311.62 398.48,-317.62 392.48,-317.62" />
+<text xml:space="preserve" text-anchor="middle" x="274.87" y="-296.63" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3 · Resolve the selection</text>
+<text xml:space="preserve" text-anchor="middle" x="274.87" y="-280.13" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Validate names, rules and tool pins</text>
 </a>
 </g>
 </g>
@@ -110,26 +111,26 @@ section:target{outline:2px solid #237969}section p{max-width:70ch}
 <g id="overview--node5" class="node">
 <title>install</title>
 <g id="overview--a_node5"><a xlink:href="#activation" xlink:title="4 · Install in the client home\nMerge settings and journal changes" target="_top">
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M394,-220C394,-220 156,-220 156,-220 150,-220 144,-214 144,-208 144,-208 144,-186 144,-186 144,-180 150,-174 156,-174 156,-174 394,-174 394,-174 400,-174 406,-180 406,-186 406,-186 406,-208 406,-208 406,-214 400,-220 394,-220" />
-<text text-anchor="middle" x="275" y="-200.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4 · Install in the client home</text>
-<text text-anchor="middle" x="275" y="-186.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Merge settings and journal changes</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M393.98,-236.34C393.98,-236.34 155.75,-236.34 155.75,-236.34 149.75,-236.34 143.75,-230.34 143.75,-224.34 143.75,-224.34 143.75,-198.06 143.75,-198.06 143.75,-192.06 149.75,-186.06 155.75,-186.06 155.75,-186.06 393.98,-186.06 393.98,-186.06 399.98,-186.06 405.98,-192.06 405.98,-198.06 405.98,-198.06 405.98,-224.34 405.98,-224.34 405.98,-230.34 399.98,-236.34 393.98,-236.34" />
+<text xml:space="preserve" text-anchor="middle" x="274.87" y="-215.35" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4 · Install in the client home</text>
+<text xml:space="preserve" text-anchor="middle" x="274.87" y="-198.85" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Merge settings and journal changes</text>
 </a>
 </g>
 </g>
 
 <g id="overview--node6" class="node">
 <title>session</title>
-<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M379,-133C379,-133 171,-133 171,-133 165,-133 159,-127 159,-121 159,-121 159,-99 159,-99 159,-93 165,-87 171,-87 171,-87 379,-87 379,-87 385,-87 391,-93 391,-99 391,-99 391,-121 391,-121 391,-127 385,-133 379,-133" />
-<text text-anchor="middle" x="275" y="-113.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5 · Start the native client</text>
-<text text-anchor="middle" x="275" y="-99.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Use its agents and permissions</text>
+<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M378.61,-143.31C378.61,-143.31 171.12,-143.31 171.12,-143.31 165.12,-143.31 159.12,-137.31 159.12,-131.31 159.12,-131.31 159.12,-105.03 159.12,-105.03 159.12,-99.03 165.12,-93.03 171.12,-93.03 171.12,-93.03 378.61,-93.03 378.61,-93.03 384.61,-93.03 390.61,-99.03 390.61,-105.03 390.61,-105.03 390.61,-131.31 390.61,-131.31 390.61,-137.31 384.61,-143.31 378.61,-143.31" />
+<text xml:space="preserve" text-anchor="middle" x="274.87" y="-122.32" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5 · Start the native client</text>
+<text xml:space="preserve" text-anchor="middle" x="274.87" y="-105.82" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Use its agents and permissions</text>
 </g>
 
 <g id="overview--node7" class="node">
 <title>skills</title>
 <g id="overview--a_node7"><a xlink:href="#routing" xlink:title="6a · Discover relevant skills\nCore discovery and catalog routing" target="_top">
-<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M246,-46C246,-46 12,-46 12,-46 6,-46 0,-40 0,-34 0,-34 0,-12 0,-12 0,-6 6,0 12,0 12,0 246,0 246,0 252,0 258,-6 258,-12 258,-12 258,-34 258,-34 258,-40 252,-46 246,-46" />
-<text text-anchor="middle" x="129" y="-26.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">6a · Discover relevant skills</text>
-<text text-anchor="middle" x="129" y="-12.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Core discovery and catalog routing</text>
+<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M245.73,-50.28C245.73,-50.28 12,-50.28 12,-50.28 6,-50.28 0,-44.28 0,-38.28 0,-38.28 0,-12 0,-12 0,-6 6,0 12,0 12,0 245.73,0 245.73,0 251.73,0 257.73,-6 257.73,-12 257.73,-12 257.73,-38.28 257.73,-38.28 257.73,-44.28 251.73,-50.28 245.73,-50.28" />
+<text xml:space="preserve" text-anchor="middle" x="128.87" y="-29.29" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">6a · Discover relevant skills</text>
+<text xml:space="preserve" text-anchor="middle" x="128.87" y="-12.79" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Core discovery and catalog routing</text>
 </a>
 </g>
 </g>
@@ -137,9 +138,9 @@ section:target{outline:2px solid #237969}section p{max-width:70ch}
 <g id="overview--node8" class="node">
 <title>tools</title>
 <g id="overview--a_node8"><a xlink:href="#language-tools" xlink:title="6b · Use selected tools\nMCP services and language intelligence" target="_top">
-<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M554,-46C554,-46 290,-46 290,-46 284,-46 278,-40 278,-34 278,-34 278,-12 278,-12 278,-6 284,0 290,0 290,0 554,0 554,0 560,0 566,-6 566,-12 566,-12 566,-34 566,-34 566,-40 560,-46 554,-46" />
-<text text-anchor="middle" x="422" y="-26.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">6b · Use selected tools</text>
-<text text-anchor="middle" x="422" y="-12.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">MCP services and language intelligence</text>
+<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M553.73,-50.28C553.73,-50.28 290,-50.28 290,-50.28 284,-50.28 278,-44.28 278,-38.28 278,-38.28 278,-12 278,-12 278,-6 284,0 290,0 290,0 553.73,0 553.73,0 559.73,0 565.73,-6 565.73,-12 565.73,-12 565.73,-38.28 565.73,-38.28 565.73,-44.28 559.73,-50.28 553.73,-50.28" />
+<text xml:space="preserve" text-anchor="middle" x="421.87" y="-29.29" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">6b · Use selected tools</text>
+<text xml:space="preserve" text-anchor="middle" x="421.87" y="-12.79" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">MCP services and language intelligence</text>
 </a>
 </g>
 </g>
@@ -385,288 +386,308 @@ section:target{outline:2px solid #237969}section p{max-width:70ch}
 <text text-anchor="middle" x="680.5" y="-12.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Apply in reverse order</text>
 </g>
 </g>
-</svg></div><footer><a href="activation.dot">Editable DOT</a> <a href="activation.svg">Full-size SVG</a> <a href="../../clients/codex/installer.py">Codex installer</a> <a href="../../library/scripts/install_client.py">JSON client installer</a> <a href="../../library/scripts/agent_migration.py">Agent migration</a> <a href="../../library/scripts/client_state.py">Restore journal</a></footer></section>
-<section id="routing" tabindex="-1"><h2>View 4 · Discover skills during a session</h2><p>The default install exposes core skills at launch. Each client routes bounded workspace signals and user prompt prose. Explicit skill requests can activate companions. Codex restores active skill hints after compaction.</p><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="974pt" height="483pt" viewBox="0.00 0.00 974.18 482.68" aria-label="The default install exposes core skills at launch. Each client routes bounded workspace signals and user prompt prose. Explicit skill requests can activate companions. Codex restores active skill hints after compaction." role="group">
-<g id="routing--graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 466.84)">
+</svg></div><footer><a href="activation.dot">Editable DOT</a> <a href="activation.svg">Full-size SVG</a> <a href="../../clients/codex/installer.py">Codex installer</a> <a href="../../clients/claude/installer.py">Claude Code installer</a> <a href="../../library/scripts/install_client.py">JSON client installer</a> <a href="../../library/scripts/agent_migration.py">Agent migration</a> <a href="../../library/scripts/client_state.py">Restore journal</a></footer></section>
+<section id="routing" tabindex="-1"><h2>View 4 · Discover skills during a session</h2><p>The default install exposes core skills at launch. Each client routes bounded workspace signals and user prompt prose. Explicit skill requests can activate companions. Codex and Claude Code restore active skill hints after compaction.</p><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="1256pt" height="507pt" viewBox="0.00 0.00 1256.00 507.00" aria-label="The default install exposes core skills at launch. Each client routes bounded workspace signals and user prompt prose. Explicit skill requests can activate companions. Codex and Claude Code restore active skill hints after compaction." role="group">
+<g id="routing--graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 490.96)">
 <title>routing</title>
-<polygon fill="white" stroke="transparent" points="-15.84,15.84 -15.84,-466.84 958.34,-466.84 958.34,15.84 -15.84,15.84" />
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-490.96 1239.94,-490.96 1239.94,15.84 -15.84,15.84" />
 
 <g id="routing--edge1" class="edge">
 <title>start-&gt;core</title>
-<path fill="none" stroke="#63818b" d="M296,-414.98C275.15,-403.89 247.81,-389.35 225.73,-377.6" />
-<polygon fill="#63818b" stroke="#63818b" points="226.69,-375.34 219.36,-374.21 224.39,-379.66 226.69,-375.34" />
-<text text-anchor="middle" x="289" y="-392" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">core path</text>
+<path fill="none" stroke="#63818b" d="M295.1,-438.7C274.51,-427.42 247.56,-412.65 225.71,-400.66" />
+<polygon fill="#63818b" stroke="#63818b" points="227.15,-398.66 219.83,-397.44 224.8,-402.96 227.15,-398.66" />
+<text xml:space="preserve" text-anchor="middle" x="288.12" y="-414.62" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">core path</text>
 </g>
 
 <g id="routing--edge2" class="edge">
 <title>start-&gt;manifest</title>
-<path fill="none" stroke="#63818b" d="M369.75,-414.98C397.53,-403.66 434.13,-388.74 463.24,-376.87" />
-<polygon fill="#63818b" stroke="#63818b" points="464.54,-378.99 470.09,-374.08 462.69,-374.45 464.54,-378.99" />
-<text text-anchor="middle" x="461.5" y="-392" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">catalog path</text>
+<path fill="none" stroke="#63818b" d="M378.43,-438.61C412.59,-427.01 457.5,-411.76 493.2,-399.63" />
+<polygon fill="#63818b" stroke="#63818b" points="493.86,-402 499.7,-397.43 492.28,-397.36 493.86,-402" />
+<text xml:space="preserve" text-anchor="middle" x="483.77" y="-414.62" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">catalog path</text>
 </g>
 
-<g id="routing--edge12" class="edge">
+<g id="routing--edge14" class="edge">
 <title>core-&gt;use</title>
-<path fill="none" stroke="#63818b" d="M149.97,-337.79C127.06,-324.33 102,-303.17 102,-275 102,-275 102,-275 102,-109 102,-90.16 106.28,-69.48 110.67,-53.23" />
-<polygon fill="#63818b" stroke="#63818b" points="113.14,-53.5 112.68,-46.1 108.42,-52.17 113.14,-53.5" />
-<text text-anchor="middle" x="124.5" y="-194.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">core skill</text>
+<path fill="none" stroke="#63818b" d="M151.31,-359.79C128.02,-345.51 101.87,-322.92 101.87,-293.48 101.87,-293.48 101.87,-293.48 101.87,-117.17 101.87,-97.51 105.96,-75.91 110.24,-58.68" />
+<polygon fill="#63818b" stroke="#63818b" points="112.56,-59.46 111.95,-52.07 107.82,-58.23 112.56,-59.46" />
+<text xml:space="preserve" text-anchor="middle" x="123.99" y="-208.07" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">core skill</text>
 </g>
 
 <g id="routing--edge3" class="edge">
 <title>manifest-&gt;codex</title>
-<path fill="none" stroke="#63818b" d="M459.53,-337.94C424.99,-326.7 379.25,-311.83 340.9,-299.36" />
-<polygon fill="#63818b" stroke="#63818b" points="341.25,-296.89 333.83,-297.06 339.73,-301.55 341.25,-296.89" />
-<text text-anchor="middle" x="427.5" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">Codex</text>
+<path fill="none" stroke="#63818b" d="M492.49,-359.78C453.52,-348.43 402.03,-333.44 357.89,-320.58" />
+<polygon fill="#63818b" stroke="#63818b" points="358.6,-318.23 351.19,-318.63 357.23,-322.94 358.6,-318.23" />
+<text xml:space="preserve" text-anchor="middle" x="450.04" y="-335.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">Codex</text>
 </g>
 
 <g id="routing--edge4" class="edge">
 <title>manifest-&gt;open</title>
-<path fill="none" stroke="#63818b" d="M521.33,-337.64C526.71,-327.64 533.6,-314.82 539.74,-303.38" />
-<polygon fill="#63818b" stroke="#63818b" points="541.91,-304.53 543.07,-297.2 537.6,-302.21 541.91,-304.53" />
-<text text-anchor="middle" x="559.5" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">OpenCode</text>
+<path fill="none" stroke="#63818b" d="M552.87,-359.99C552.87,-350.35 552.87,-338.04 552.87,-326.64" />
+<polygon fill="#63818b" stroke="#63818b" points="555.32,-326.67 552.87,-319.67 550.42,-326.67 555.32,-326.67" />
+<text xml:space="preserve" text-anchor="middle" x="577.99" y="-335.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">OpenCode</text>
 </g>
 
 <g id="routing--edge5" class="edge">
 <title>manifest-&gt;agy</title>
-<path fill="none" stroke="#63818b" d="M579.19,-337.94C624.06,-326.54 683.69,-311.39 733.22,-298.82" />
-<polygon fill="#63818b" stroke="#63818b" points="733.96,-301.16 740.14,-297.06 732.75,-296.41 733.96,-301.16" />
-<text text-anchor="middle" x="705.5" y="-315" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">Antigravity</text>
+<path fill="none" stroke="#63818b" d="M609.68,-359.78C646.27,-348.45 694.59,-333.5 736.07,-320.66" />
+<polygon fill="#63818b" stroke="#63818b" points="736.59,-323.06 742.56,-318.65 735.15,-318.38 736.59,-323.06" />
+<text xml:space="preserve" text-anchor="middle" x="723.49" y="-335.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">Antigravity</text>
 </g>
 
 <g id="routing--edge6" class="edge">
-<title>codex-&gt;match</title>
-<path fill="none" stroke="#63818b" d="M339.66,-250.9C369.78,-241.86 404.73,-231.38 435.53,-222.14" />
-<polygon fill="#63818b" stroke="#63818b" points="436.44,-224.43 442.44,-220.07 435.03,-219.73 436.44,-224.43" />
+<title>manifest-&gt;claude</title>
+<path fill="none" stroke="#63818b" d="M672.96,-359.81C751.51,-348.18 856.35,-332.41 948.87,-317.62 949.49,-317.52 950.13,-317.42 950.76,-317.32" />
+<polygon fill="#63818b" stroke="#63818b" points="951.04,-319.75 957.56,-316.22 950.26,-314.92 951.04,-319.75" />
+<text xml:space="preserve" text-anchor="middle" x="881.92" y="-335.87" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">Claude Code</text>
 </g>
 
 <g id="routing--edge7" class="edge">
-<title>open-&gt;match</title>
-<path fill="none" stroke="#63818b" d="M543.51,-250.9C539.58,-243.34 535.12,-234.77 530.95,-226.76" />
-<polygon fill="#63818b" stroke="#63818b" points="532.95,-225.28 527.54,-220.2 528.6,-227.54 532.95,-225.28" />
+<title>codex-&gt;match</title>
+<path fill="none" stroke="#63818b" d="M354.41,-266.83C386.51,-257.99 422.85,-247.99 455.58,-238.98" />
+<polygon fill="#63818b" stroke="#63818b" points="455.82,-241.46 461.91,-237.24 454.52,-236.73 455.82,-241.46" />
 </g>
 
 <g id="routing--edge8" class="edge">
-<title>agy-&gt;match</title>
-<path fill="none" stroke="#63818b" d="M735.37,-250.9C697.34,-241.73 653.13,-231.07 614.41,-221.73" />
-<polygon fill="#63818b" stroke="#63818b" points="614.62,-219.26 607.24,-220 613.47,-224.03 614.62,-219.26" />
+<title>open-&gt;match</title>
+<path fill="none" stroke="#63818b" d="M552.87,-266.83C552.87,-259.97 552.87,-252.41 552.87,-245.15" />
+<polygon fill="#63818b" stroke="#63818b" points="555.32,-245.35 552.87,-238.35 550.42,-245.35 555.32,-245.35" />
 </g>
 
 <g id="routing--edge9" class="edge">
-<title>match-&gt;none</title>
-<path fill="none" stroke="#63818b" d="M451.81,-174C417.37,-162.19 374.83,-147.61 339.35,-135.45" />
-<polygon fill="#63818b" stroke="#63818b" points="339.77,-133.01 332.35,-133.06 338.18,-137.64 339.77,-133.01" />
-<text text-anchor="middle" x="442" y="-151" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">no new match</text>
+<title>agy-&gt;match</title>
+<path fill="none" stroke="#63818b" d="M739.6,-266.83C709.65,-258.07 675.78,-248.16 645.19,-239.21" />
+<polygon fill="#63818b" stroke="#63818b" points="645.93,-236.87 638.53,-237.26 644.56,-241.58 645.93,-236.87" />
 </g>
 
 <g id="routing--edge10" class="edge">
-<title>match-&gt;found</title>
-<path fill="none" stroke="#63818b" d="M516,-173.67C516,-161.85 516,-147.34 516,-135.25" />
-<polygon fill="#63818b" stroke="#63818b" points="518.45,-135.08 516,-128.08 513.55,-135.08 518.45,-135.08" />
-<text text-anchor="middle" x="531.5" y="-151" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">match</text>
+<title>claude-&gt;match</title>
+<path fill="none" stroke="#63818b" d="M959.06,-268.93C955.63,-268.39 952.22,-267.86 948.87,-267.34 883.07,-257.21 811,-246.93 746.59,-238.04" />
+<polygon fill="#63818b" stroke="#63818b" points="747.14,-235.64 739.87,-237.11 746.47,-240.49 747.14,-235.64" />
 </g>
 
 <g id="routing--edge11" class="edge">
+<title>match-&gt;none</title>
+<path fill="none" stroke="#63818b" d="M485.75,-185.57C453.08,-173.57 413.69,-159.11 380.01,-146.75" />
+<polygon fill="#63818b" stroke="#63818b" points="380.87,-144.46 373.45,-144.35 379.18,-149.06 380.87,-144.46" />
+<text xml:space="preserve" text-anchor="middle" x="478.21" y="-161.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">no new match</text>
+</g>
+
+<g id="routing--edge12" class="edge">
+<title>match-&gt;found</title>
+<path fill="none" stroke="#63818b" d="M552.87,-185.81C552.87,-173.23 552.87,-157.88 552.87,-145.09" />
+<polygon fill="#63818b" stroke="#63818b" points="555.32,-145.22 552.87,-138.22 550.42,-145.22 555.32,-145.22" />
+<text xml:space="preserve" text-anchor="middle" x="568.24" y="-161.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">match</text>
+</g>
+
+<g id="routing--edge13" class="edge">
 <title>found-&gt;use</title>
-<path fill="none" stroke="#63818b" d="M436.34,-91.9C376.96,-79.16 295.14,-61.59 229.6,-47.52" />
-<polygon fill="#63818b" stroke="#63818b" points="229.86,-45.07 222.5,-46 228.83,-49.87 229.86,-45.07" />
-<text text-anchor="middle" x="372" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">catalog skill</text>
+<path fill="none" stroke="#63818b" d="M469.38,-99.62C405.96,-86.29 317.68,-67.73 245.72,-52.6" />
+<polygon fill="#63818b" stroke="#63818b" points="246.3,-50.22 238.95,-51.18 245.3,-55.01 246.3,-50.22" />
+<text xml:space="preserve" text-anchor="middle" x="391.91" y="-68.53" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">catalog skill</text>
 </g>
 
 <g id="routing--node1" class="node">
 <title>start</title>
-<path fill="#d7eee6" stroke="#52737d" stroke-width="1.2" d="M411,-451C411,-451 245,-451 245,-451 239,-451 233,-445 233,-439 233,-439 233,-427 233,-427 233,-421 239,-415 245,-415 245,-415 411,-415 411,-415 417,-415 423,-421 423,-427 423,-427 423,-439 423,-439 423,-445 417,-451 411,-451" />
-<text text-anchor="middle" x="328" y="-429.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">1 · Start a native session</text>
+<path fill="#d7eee6" stroke="#52737d" stroke-width="1.2" d="M409.98,-475.12C409.98,-475.12 243.75,-475.12 243.75,-475.12 237.75,-475.12 231.75,-469.12 231.75,-463.12 231.75,-463.12 231.75,-451.12 231.75,-451.12 231.75,-445.12 237.75,-439.12 243.75,-439.12 243.75,-439.12 409.98,-439.12 409.98,-439.12 415.98,-439.12 421.98,-445.12 421.98,-451.12 421.98,-451.12 421.98,-463.12 421.98,-463.12 421.98,-469.12 415.98,-475.12 409.98,-475.12" />
+<text xml:space="preserve" text-anchor="middle" x="326.87" y="-453.02" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">1 · Start a native session</text>
 </g>
 
 <g id="routing--node2" class="node">
 <title>core</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M296.5,-374C296.5,-374 77.5,-374 77.5,-374 71.5,-374 65.5,-368 65.5,-362 65.5,-362 65.5,-350 65.5,-350 65.5,-344 71.5,-338 77.5,-338 77.5,-338 296.5,-338 296.5,-338 302.5,-338 308.5,-344 308.5,-350 308.5,-350 308.5,-362 308.5,-362 308.5,-368 302.5,-374 296.5,-374" />
-<text text-anchor="middle" x="187" y="-352.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2a · Discover installed core skills</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M296.23,-396.37C296.23,-396.37 77.5,-396.37 77.5,-396.37 71.5,-396.37 65.5,-390.37 65.5,-384.37 65.5,-384.37 65.5,-372.37 65.5,-372.37 65.5,-366.37 71.5,-360.37 77.5,-360.37 77.5,-360.37 296.23,-360.37 296.23,-360.37 302.23,-360.37 308.23,-366.37 308.23,-372.37 308.23,-372.37 308.23,-384.37 308.23,-384.37 308.23,-390.37 302.23,-396.37 296.23,-396.37" />
+<text xml:space="preserve" text-anchor="middle" x="186.87" y="-374.27" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2a · Discover installed core skills</text>
 </g>
 
 <g id="routing--node3" class="node">
 <title>manifest</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M641,-374C641,-374 383,-374 383,-374 377,-374 371,-368 371,-362 371,-362 371,-350 371,-350 371,-344 377,-338 383,-338 383,-338 641,-338 641,-338 647,-338 653,-344 653,-350 653,-350 653,-362 653,-362 653,-368 647,-374 641,-374" />
-<text text-anchor="middle" x="512" y="-352.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2b · Read the catalog routing manifest</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M681.73,-396.37C681.73,-396.37 424,-396.37 424,-396.37 418,-396.37 412,-390.37 412,-384.37 412,-384.37 412,-372.37 412,-372.37 412,-366.37 418,-360.37 424,-360.37 424,-360.37 681.73,-360.37 681.73,-360.37 687.73,-360.37 693.73,-366.37 693.73,-372.37 693.73,-372.37 693.73,-384.37 693.73,-384.37 693.73,-390.37 687.73,-396.37 681.73,-396.37" />
+<text xml:space="preserve" text-anchor="middle" x="552.87" y="-374.27" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2b · Read the catalog routing manifest</text>
 </g>
 
 <g id="routing--node4" class="node">
 <title>codex</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M386.5,-297C386.5,-297 145.5,-297 145.5,-297 139.5,-297 133.5,-291 133.5,-285 133.5,-285 133.5,-263 133.5,-263 133.5,-257 139.5,-251 145.5,-251 145.5,-251 386.5,-251 386.5,-251 392.5,-251 398.5,-257 398.5,-263 398.5,-263 398.5,-285 398.5,-285 398.5,-291 392.5,-297 386.5,-297" />
-<text text-anchor="middle" x="266" y="-277.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3a · Codex</text>
-<text text-anchor="middle" x="266" y="-263.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">SessionStart and UserPromptSubmit</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M385.11,-317.62C385.11,-317.62 144.62,-317.62 144.62,-317.62 138.62,-317.62 132.62,-311.62 132.62,-305.62 132.62,-305.62 132.62,-279.34 132.62,-279.34 132.62,-273.34 138.62,-267.34 144.62,-267.34 144.62,-267.34 385.11,-267.34 385.11,-267.34 391.11,-267.34 397.11,-273.34 397.11,-279.34 397.11,-279.34 397.11,-305.62 397.11,-305.62 397.11,-311.62 391.11,-317.62 385.11,-317.62" />
+<text xml:space="preserve" text-anchor="middle" x="264.87" y="-296.63" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3a · Codex</text>
+<text xml:space="preserve" text-anchor="middle" x="264.87" y="-280.13" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">SessionStart and UserPromptSubmit</text>
 </g>
 
 <g id="routing--node5" class="node">
 <title>open</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M679,-297C679,-297 431,-297 431,-297 425,-297 419,-291 419,-285 419,-285 419,-263 419,-263 419,-257 425,-251 431,-251 431,-251 679,-251 679,-251 685,-251 691,-257 691,-263 691,-263 691,-285 691,-285 691,-291 685,-297 679,-297" />
-<text text-anchor="middle" x="555" y="-277.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3b · OpenCode</text>
-<text text-anchor="middle" x="555" y="-263.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Workspace and prompt plugin events</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M676.86,-317.62C676.86,-317.62 428.88,-317.62 428.88,-317.62 422.88,-317.62 416.88,-311.62 416.88,-305.62 416.88,-305.62 416.88,-279.34 416.88,-279.34 416.88,-273.34 422.88,-267.34 428.88,-267.34 428.88,-267.34 676.86,-267.34 676.86,-267.34 682.86,-267.34 688.86,-273.34 688.86,-279.34 688.86,-279.34 688.86,-305.62 688.86,-305.62 688.86,-311.62 682.86,-317.62 676.86,-317.62" />
+<text xml:space="preserve" text-anchor="middle" x="552.87" y="-296.63" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3b · OpenCode</text>
+<text xml:space="preserve" text-anchor="middle" x="552.87" y="-280.13" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Workspace and prompt plugin events</text>
 </g>
 
 <g id="routing--node6" class="node">
 <title>agy</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M930.5,-297C930.5,-297 723.5,-297 723.5,-297 717.5,-297 711.5,-291 711.5,-285 711.5,-285 711.5,-263 711.5,-263 711.5,-257 717.5,-251 723.5,-251 723.5,-251 930.5,-251 930.5,-251 936.5,-251 942.5,-257 942.5,-263 942.5,-263 942.5,-285 942.5,-285 942.5,-291 936.5,-297 930.5,-297" />
-<text text-anchor="middle" x="827" y="-277.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3c · Antigravity</text>
-<text text-anchor="middle" x="827" y="-263.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">SessionStart and PreInvocation</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M927.23,-317.62C927.23,-317.62 720.5,-317.62 720.5,-317.62 714.5,-317.62 708.5,-311.62 708.5,-305.62 708.5,-305.62 708.5,-279.34 708.5,-279.34 708.5,-273.34 714.5,-267.34 720.5,-267.34 720.5,-267.34 927.23,-267.34 927.23,-267.34 933.23,-267.34 939.23,-273.34 939.23,-279.34 939.23,-279.34 939.23,-305.62 939.23,-305.62 939.23,-311.62 933.23,-317.62 927.23,-317.62" />
+<text xml:space="preserve" text-anchor="middle" x="823.87" y="-296.63" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3c · Antigravity</text>
+<text xml:space="preserve" text-anchor="middle" x="823.87" y="-280.13" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">SessionStart and PreInvocation</text>
 </g>
 
 <g id="routing--node7" class="node">
-<title>match</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M702.5,-220C702.5,-220 329.5,-220 329.5,-220 323.5,-220 317.5,-214 317.5,-208 317.5,-208 317.5,-186 317.5,-186 317.5,-180 323.5,-174 329.5,-174 329.5,-174 702.5,-174 702.5,-174 708.5,-174 714.5,-180 714.5,-186 714.5,-186 714.5,-208 714.5,-208 714.5,-214 708.5,-220 702.5,-220" />
-<text text-anchor="middle" x="516" y="-200.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4 · Match prompt prose and bounded workspace signals</text>
-<text text-anchor="middle" x="516" y="-186.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Apply invocation policy and add companions</text>
+<title>claude</title>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M1212.11,-317.62C1212.11,-317.62 971.62,-317.62 971.62,-317.62 965.62,-317.62 959.62,-311.62 959.62,-305.62 959.62,-305.62 959.62,-279.34 959.62,-279.34 959.62,-273.34 965.62,-267.34 971.62,-267.34 971.62,-267.34 1212.11,-267.34 1212.11,-267.34 1218.11,-267.34 1224.11,-273.34 1224.11,-279.34 1224.11,-279.34 1224.11,-305.62 1224.11,-305.62 1224.11,-311.62 1218.11,-317.62 1212.11,-317.62" />
+<text xml:space="preserve" text-anchor="middle" x="1091.87" y="-296.63" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3d · Claude Code</text>
+<text xml:space="preserve" text-anchor="middle" x="1091.87" y="-280.13" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">SessionStart and UserPromptSubmit</text>
 </g>
 
 <g id="routing--node8" class="node">
-<title>none</title>
-<path fill="#fcf1d9" stroke="#52737d" stroke-width="1.2" d="M352.5,-133C352.5,-133 183.5,-133 183.5,-133 177.5,-133 171.5,-127 171.5,-121 171.5,-121 171.5,-99 171.5,-99 171.5,-93 177.5,-87 183.5,-87 183.5,-87 352.5,-87 352.5,-87 358.5,-87 364.5,-93 364.5,-99 364.5,-99 364.5,-121 364.5,-121 364.5,-127 358.5,-133 352.5,-133" />
-<text text-anchor="middle" x="268" y="-113.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5a · Continue the session</text>
-<text text-anchor="middle" x="268" y="-99.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">No new matching skill</text>
+<title>match</title>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M739.48,-236.34C739.48,-236.34 366.25,-236.34 366.25,-236.34 360.25,-236.34 354.25,-230.34 354.25,-224.34 354.25,-224.34 354.25,-198.06 354.25,-198.06 354.25,-192.06 360.25,-186.06 366.25,-186.06 366.25,-186.06 739.48,-186.06 739.48,-186.06 745.48,-186.06 751.48,-192.06 751.48,-198.06 751.48,-198.06 751.48,-224.34 751.48,-224.34 751.48,-230.34 745.48,-236.34 739.48,-236.34" />
+<text xml:space="preserve" text-anchor="middle" x="552.87" y="-215.35" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4 · Match prompt prose and bounded workspace signals</text>
+<text xml:space="preserve" text-anchor="middle" x="552.87" y="-198.85" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Apply invocation policy and add companions</text>
 </g>
 
 <g id="routing--node9" class="node">
-<title>found</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M635,-128C635,-128 397,-128 397,-128 391,-128 385,-122 385,-116 385,-116 385,-104 385,-104 385,-98 391,-92 397,-92 397,-92 635,-92 635,-92 641,-92 647,-98 647,-104 647,-104 647,-116 647,-116 647,-122 641,-128 635,-128" />
-<text text-anchor="middle" x="516" y="-106.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5b · Surface matching catalog skills</text>
+<title>none</title>
+<path fill="#fcf1d9" stroke="#52737d" stroke-width="1.2" d="M389.48,-143.31C389.48,-143.31 220.25,-143.31 220.25,-143.31 214.25,-143.31 208.25,-137.31 208.25,-131.31 208.25,-131.31 208.25,-105.03 208.25,-105.03 208.25,-99.03 214.25,-93.03 220.25,-93.03 220.25,-93.03 389.48,-93.03 389.48,-93.03 395.48,-93.03 401.48,-99.03 401.48,-105.03 401.48,-105.03 401.48,-131.31 401.48,-131.31 401.48,-137.31 395.48,-143.31 389.48,-143.31" />
+<text xml:space="preserve" text-anchor="middle" x="304.87" y="-122.32" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5a · Continue the session</text>
+<text xml:space="preserve" text-anchor="middle" x="304.87" y="-105.82" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">No new matching skill</text>
 </g>
 
 <g id="routing--node10" class="node">
+<title>found</title>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M671.98,-136.17C671.98,-136.17 433.75,-136.17 433.75,-136.17 427.75,-136.17 421.75,-130.17 421.75,-124.17 421.75,-124.17 421.75,-112.17 421.75,-112.17 421.75,-106.17 427.75,-100.17 433.75,-100.17 433.75,-100.17 671.98,-100.17 671.98,-100.17 677.98,-100.17 683.98,-106.17 683.98,-112.17 683.98,-112.17 683.98,-124.17 683.98,-124.17 683.98,-130.17 677.98,-136.17 671.98,-136.17" />
+<text xml:space="preserve" text-anchor="middle" x="552.87" y="-114.07" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5b · Surface matching catalog skills</text>
+</g>
+
+<g id="routing--node11" class="node">
 <title>use</title>
-<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M228,-46C228,-46 12,-46 12,-46 6,-46 0,-40 0,-34 0,-34 0,-12 0,-12 0,-6 6,0 12,0 12,0 228,0 228,0 234,0 240,-6 240,-12 240,-12 240,-34 240,-34 240,-40 234,-46 228,-46" />
-<text text-anchor="middle" x="120" y="-26.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">6 · Read the applicable skill</text>
-<text text-anchor="middle" x="120" y="-12.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Open supporting files as needed</text>
+<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M227.73,-50.28C227.73,-50.28 12,-50.28 12,-50.28 6,-50.28 0,-44.28 0,-38.28 0,-38.28 0,-12 0,-12 0,-6 6,0 12,0 12,0 227.73,0 227.73,0 233.73,0 239.73,-6 239.73,-12 239.73,-12 239.73,-38.28 239.73,-38.28 239.73,-44.28 233.73,-50.28 227.73,-50.28" />
+<text xml:space="preserve" text-anchor="middle" x="119.87" y="-29.29" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">6 · Read the applicable skill</text>
+<text xml:space="preserve" text-anchor="middle" x="119.87" y="-12.79" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Open supporting files as needed</text>
 </g>
 </g>
-</svg></div><footer><a href="routing.dot">Editable DOT</a> <a href="routing.svg">Full-size SVG</a> <a href="../../library/routing.json">Match rules</a> <a href="../../evals/routing.json">Routing evaluation cases</a> <a href="../../library/runtime/skill_router/route_skills.py">Python hook</a> <a href="../../clients/opencode/router.ts">OpenCode plugin</a></footer></section>
-<section id="language-tools" tabindex="-1"><h2>View 5 · Use MCP services and language servers</h2><p>Follow the MCP or LSP branch for the capability you need. OpenCode starts a configured LSP for matching files. Codex and Antigravity can provision executables and use Serena when enabled. Serena reads its own project language settings.</p><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="829pt" height="416pt" viewBox="0.00 0.00 829.18 415.68" aria-label="Follow the MCP or LSP branch for the capability you need. OpenCode starts a configured LSP for matching files. Codex and Antigravity can provision executables and use Serena when enabled. Serena reads its own project language settings." role="group">
-<g id="language-tools--graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 399.84)">
+</svg></div><footer><a href="routing.dot">Editable DOT</a> <a href="routing.svg">Full-size SVG</a> <a href="../../library/routing.json">Match rules</a> <a href="../../evals/routing.json">Routing evaluation cases</a> <a href="../../library/runtime/skill_router/route_skills.py">Python hook</a> <a href="../../clients/opencode/router.ts">OpenCode plugin</a> <a href="../../clients/claude/commands/review/SKILL.md">Claude Code command example</a></footer></section>
+<section id="language-tools" tabindex="-1"><h2>View 5 · Use MCP services and language servers</h2><p>Follow the MCP or LSP branch for the capability you need. OpenCode and Claude Code start a configured LSP for matching files. Codex and Antigravity can provision executables and use Serena when enabled. Serena reads its own project language settings.</p><div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="838pt" height="440pt" viewBox="0.00 0.00 838.00 440.00" aria-label="Follow the MCP or LSP branch for the capability you need. OpenCode and Claude Code start a configured LSP for matching files. Codex and Antigravity can provision executables and use Serena when enabled. Serena reads its own project language settings." role="group">
+<g id="language-tools--graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.84 423.96)">
 <title>language-tools</title>
-<polygon fill="white" stroke="transparent" points="-15.84,15.84 -15.84,-399.84 813.34,-399.84 813.34,15.84 -15.84,15.84" />
+<polygon fill="white" stroke="none" points="-15.84,15.84 -15.84,-423.96 822.46,-423.96 822.46,15.84 -15.84,15.84" />
 
 <g id="language-tools--edge1" class="edge">
 <title>start-&gt;mcp</title>
-<path fill="none" stroke="#63818b" d="M245.75,-347.84C226.6,-336.97 201.5,-322.73 180.03,-310.55" />
-<polygon fill="#63818b" stroke="#63818b" points="181.09,-308.33 173.79,-307.01 178.67,-312.59 181.09,-308.33" />
-<text text-anchor="middle" x="252.5" y="-325" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">MCP selected</text>
+<path fill="none" stroke="#63818b" d="M247.31,-371.53C229.18,-360.75 205.52,-346.67 184.66,-334.26" />
+<polygon fill="#63818b" stroke="#63818b" points="185.99,-332.2 178.72,-330.73 183.48,-336.41 185.99,-332.2" />
+<text xml:space="preserve" text-anchor="middle" x="251.99" y="-347.62" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">MCP selected</text>
 </g>
 
 <g id="language-tools--edge2" class="edge">
 <title>start-&gt;lsp</title>
-<path fill="none" stroke="#63818b" d="M306.46,-347.84C325.75,-336.97 351.03,-322.73 372.65,-310.55" />
-<polygon fill="#63818b" stroke="#63818b" points="374.04,-312.58 378.94,-307.01 371.64,-308.31 374.04,-312.58" />
-<text text-anchor="middle" x="383" y="-325" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">LSP selected</text>
+<path fill="none" stroke="#63818b" d="M306.63,-371.53C324.89,-360.75 348.72,-346.67 369.72,-334.26" />
+<polygon fill="#63818b" stroke="#63818b" points="370.93,-336.39 375.72,-330.72 368.44,-332.17 370.93,-336.39" />
+<text xml:space="preserve" text-anchor="middle" x="382.87" y="-347.62" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">LSP selected</text>
 </g>
 
 <g id="language-tools--edge3" class="edge">
 <title>mcp-&gt;cfg</title>
-<path fill="none" stroke="#63818b" d="M135,-260.67C135,-250.52 135,-238.37 135,-227.48" />
-<polygon fill="#63818b" stroke="#63818b" points="137.45,-227.18 135,-220.18 132.55,-227.18 137.45,-227.18" />
-<text text-anchor="middle" x="150.5" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">install</text>
+<path fill="none" stroke="#63818b" d="M135.6,-278.84C135.48,-268.43 135.35,-256.13 135.22,-244.94" />
+<polygon fill="#63818b" stroke="#63818b" points="137.68,-245.15 135.15,-238.18 132.78,-245.2 137.68,-245.15" />
+<text xml:space="preserve" text-anchor="middle" x="150.42" y="-254.59" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">install</text>
 </g>
 
 <g id="language-tools--edge4" class="edge">
 <title>lsp-&gt;native</title>
-<path fill="none" stroke="#63818b" d="M416.16,-260.67C415.32,-250.42 414.31,-238.13 413.4,-227.17" />
-<polygon fill="#63818b" stroke="#63818b" points="415.84,-226.96 412.83,-220.18 410.96,-227.36 415.84,-226.96" />
-<text text-anchor="middle" x="457" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">OpenCode install</text>
+<path fill="none" stroke="#63818b" d="M418.87,-278.84C418.87,-268.43 418.87,-256.13 418.87,-244.94" />
+<polygon fill="#63818b" stroke="#63818b" points="421.32,-245.18 418.87,-238.18 416.42,-245.18 421.32,-245.18" />
+<text xml:space="preserve" text-anchor="middle" x="450.74" y="-254.59" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">native install</text>
 </g>
 
 <g id="language-tools--edge5" class="edge">
 <title>lsp-&gt;provision</title>
-<path fill="none" stroke="#63818b" d="M481.15,-261C515.04,-249.19 556.9,-234.61 591.8,-222.45" />
-<polygon fill="#63818b" stroke="#63818b" points="592.88,-224.67 598.69,-220.06 591.27,-220.04 592.88,-224.67" />
-<text text-anchor="middle" x="609.5" y="-238" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">explicit LSP command</text>
+<path fill="none" stroke="#63818b" d="M488.68,-278.6C522.81,-266.55 564,-252.02 599.13,-239.63" />
+<polygon fill="#63818b" stroke="#63818b" points="599.78,-242 605.56,-237.36 598.15,-237.38 599.78,-242" />
+<text xml:space="preserve" text-anchor="middle" x="617.31" y="-254.59" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">explicit LSP command</text>
 </g>
 
 <g id="language-tools--edge6" class="edge">
 <title>cfg-&gt;use</title>
-<path fill="none" stroke="#63818b" d="M135,-173.67C135,-163.52 135,-151.37 135,-140.48" />
-<polygon fill="#63818b" stroke="#63818b" points="137.45,-140.18 135,-133.18 132.55,-140.18 137.45,-140.18" />
-<text text-anchor="middle" x="185.5" y="-151" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">session calls service</text>
+<path fill="none" stroke="#63818b" d="M134.87,-185.81C134.87,-175.4 134.87,-163.1 134.87,-151.91" />
+<polygon fill="#63818b" stroke="#63818b" points="137.32,-152.15 134.87,-145.15 132.42,-152.15 137.32,-152.15" />
+<text xml:space="preserve" text-anchor="middle" x="185.12" y="-161.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">session calls service</text>
 </g>
 
 <g id="language-tools--edge8" class="edge">
 <title>native-&gt;lang</title>
-<path fill="none" stroke="#63818b" d="M412.02,-173.84C413.13,-151.79 415.13,-117.01 418,-87 419.06,-75.94 420.52,-63.83 421.91,-53.21" />
-<polygon fill="#63818b" stroke="#63818b" points="424.36,-53.38 422.85,-46.12 419.5,-52.74 424.36,-53.38" />
-<text text-anchor="middle" x="474" y="-107.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">file extension matches</text>
+<path fill="none" stroke="#63818b" d="M420.46,-185.49C422.06,-161.75 424.74,-124.91 427.87,-93.03 428.96,-81.92 430.35,-69.79 431.66,-58.95" />
+<polygon fill="#63818b" stroke="#63818b" points="434.08,-59.32 432.51,-52.08 429.22,-58.73 434.08,-59.32" />
+<text xml:space="preserve" text-anchor="middle" x="483.37" y="-115.05" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">file extension matches</text>
 </g>
 
 <g id="language-tools--edge7" class="edge">
 <title>provision-&gt;ready</title>
-<path fill="none" stroke="#63818b" d="M663.84,-173.67C664.68,-163.42 665.69,-151.13 666.6,-140.17" />
-<polygon fill="#63818b" stroke="#63818b" points="669.04,-140.36 667.17,-133.18 664.16,-139.96 669.04,-140.36" />
-<text text-anchor="middle" x="730" y="-151" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">already present or --install</text>
+<path fill="none" stroke="#63818b" d="M676.87,-185.81C676.87,-175.4 676.87,-163.1 676.87,-151.91" />
+<polygon fill="#63818b" stroke="#63818b" points="679.32,-152.15 676.87,-145.15 674.42,-152.15 679.32,-152.15" />
+<text xml:space="preserve" text-anchor="middle" x="741.74" y="-161.56" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">already present or --install</text>
 </g>
 
 <g id="language-tools--edge9" class="edge">
 <title>ready-&gt;lang</title>
-<path fill="none" stroke="#63818b" d="M606.11,-87C572.36,-75.19 530.67,-60.61 495.91,-48.45" />
-<polygon fill="#63818b" stroke="#63818b" points="496.47,-46.05 489.05,-46.06 494.85,-50.68 496.47,-46.05" />
-<text text-anchor="middle" x="626" y="-64" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">OpenCode can find binary</text>
+<path fill="none" stroke="#63818b" d="M611.65,-92.54C579.9,-80.54 541.62,-66.08 508.89,-53.72" />
+<polygon fill="#63818b" stroke="#63818b" points="509.97,-51.51 502.55,-51.33 508.23,-56.09 509.97,-51.51" />
+<text xml:space="preserve" text-anchor="middle" x="621.79" y="-68.53" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#315765">client can find binary</text>
 </g>
 
 <g id="language-tools--node1" class="node">
 <title>start</title>
-<path fill="#d7eee6" stroke="#52737d" stroke-width="1.2" d="M393.5,-384C393.5,-384 158.5,-384 158.5,-384 152.5,-384 146.5,-378 146.5,-372 146.5,-372 146.5,-360 146.5,-360 146.5,-354 152.5,-348 158.5,-348 158.5,-348 393.5,-348 393.5,-348 399.5,-348 405.5,-354 405.5,-360 405.5,-360 405.5,-372 405.5,-372 405.5,-378 399.5,-384 393.5,-384" />
-<text text-anchor="middle" x="276" y="-362.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">1 · Read the client’s tool selections</text>
+<path fill="#d7eee6" stroke="#52737d" stroke-width="1.2" d="M394.48,-408.12C394.48,-408.12 159.25,-408.12 159.25,-408.12 153.25,-408.12 147.25,-402.12 147.25,-396.12 147.25,-396.12 147.25,-384.12 147.25,-384.12 147.25,-378.12 153.25,-372.12 159.25,-372.12 159.25,-372.12 394.48,-372.12 394.48,-372.12 400.48,-372.12 406.48,-378.12 406.48,-384.12 406.48,-384.12 406.48,-396.12 406.48,-396.12 406.48,-402.12 400.48,-408.12 394.48,-408.12" />
+<text xml:space="preserve" text-anchor="middle" x="276.87" y="-386.02" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">1 · Read the client’s tool selections</text>
 </g>
 
 <g id="language-tools--node2" class="node">
 <title>mcp</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M236,-307C236,-307 34,-307 34,-307 28,-307 22,-301 22,-295 22,-295 22,-273 22,-273 22,-267 28,-261 34,-261 34,-261 236,-261 236,-261 242,-261 248,-267 248,-273 248,-273 248,-295 248,-295 248,-301 242,-307 236,-307" />
-<text text-anchor="middle" x="135" y="-287.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2a · Resolve MCP registrations</text>
-<text text-anchor="middle" x="135" y="-273.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Defaults and explicit opt-ins</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M236.61,-329.37C236.61,-329.37 35.12,-329.37 35.12,-329.37 29.12,-329.37 23.13,-323.37 23.13,-317.37 23.13,-317.37 23.13,-291.09 23.13,-291.09 23.13,-285.09 29.13,-279.09 35.13,-279.09 35.13,-279.09 236.61,-279.09 236.61,-279.09 242.61,-279.09 248.61,-285.09 248.61,-291.09 248.61,-291.09 248.61,-317.37 248.61,-317.37 248.61,-323.37 242.61,-329.37 236.61,-329.37" />
+<text xml:space="preserve" text-anchor="middle" x="135.87" y="-308.38" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2a · Resolve MCP registrations</text>
+<text xml:space="preserve" text-anchor="middle" x="135.87" y="-291.88" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Defaults and explicit opt-ins</text>
 </g>
 
 <g id="language-tools--node3" class="node">
 <title>lsp</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M556,-307C556,-307 280,-307 280,-307 274,-307 268,-301 268,-295 268,-295 268,-273 268,-273 268,-267 274,-261 280,-261 280,-261 556,-261 556,-261 562,-261 568,-267 568,-273 568,-273 568,-295 568,-295 568,-301 562,-307 556,-307" />
-<text text-anchor="middle" x="418" y="-287.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2b · Resolve language servers</text>
-<text text-anchor="middle" x="418" y="-273.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Commands, extensions and package pins</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M556.73,-329.37C556.73,-329.37 281,-329.37 281,-329.37 275,-329.37 269,-323.37 269,-317.37 269,-317.37 269,-291.09 269,-291.09 269,-285.09 275,-279.09 281,-279.09 281,-279.09 556.73,-279.09 556.73,-279.09 562.73,-279.09 568.73,-285.09 568.73,-291.09 568.73,-291.09 568.73,-317.37 568.73,-317.37 568.73,-323.37 562.73,-329.37 556.73,-329.37" />
+<text xml:space="preserve" text-anchor="middle" x="418.87" y="-308.38" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">2b · Resolve language servers</text>
+<text xml:space="preserve" text-anchor="middle" x="418.87" y="-291.88" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Commands, extensions and package pins</text>
 </g>
 
 <g id="language-tools--node4" class="node">
 <title>cfg</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M258,-220C258,-220 12,-220 12,-220 6,-220 0,-214 0,-208 0,-208 0,-186 0,-186 0,-180 6,-174 12,-174 12,-174 258,-174 258,-174 264,-174 270,-180 270,-186 270,-186 270,-208 270,-208 270,-214 264,-220 258,-220" />
-<text text-anchor="middle" x="135" y="-200.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3a · Merge native MCP settings</text>
-<text text-anchor="middle" x="135" y="-186.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Retain user registrations and toggles</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M257.73,-236.34C257.73,-236.34 12,-236.34 12,-236.34 6,-236.34 0,-230.34 0,-224.34 0,-224.34 0,-198.06 0,-198.06 0,-192.06 6,-186.06 12,-186.06 12,-186.06 257.73,-186.06 257.73,-186.06 263.73,-186.06 269.73,-192.06 269.73,-198.06 269.73,-198.06 269.73,-224.34 269.73,-224.34 269.73,-230.34 263.73,-236.34 257.73,-236.34" />
+<text xml:space="preserve" text-anchor="middle" x="134.87" y="-215.35" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3a · Merge native MCP settings</text>
+<text xml:space="preserve" text-anchor="middle" x="134.87" y="-198.85" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Retain user registrations and toggles</text>
 </g>
 
 <g id="language-tools--node5" class="node">
 <title>native</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M512.5,-220C512.5,-220 309.5,-220 309.5,-220 303.5,-220 297.5,-214 297.5,-208 297.5,-208 297.5,-186 297.5,-186 297.5,-180 303.5,-174 309.5,-174 309.5,-174 512.5,-174 512.5,-174 518.5,-174 524.5,-180 524.5,-186 524.5,-186 524.5,-208 524.5,-208 524.5,-214 518.5,-220 512.5,-220" />
-<text text-anchor="middle" x="411" y="-200.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3b · Set native LSP commands</text>
-<text text-anchor="middle" x="411" y="-186.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">OpenCode only</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M536.48,-236.34C536.48,-236.34 301.25,-236.34 301.25,-236.34 295.25,-236.34 289.25,-230.34 289.25,-224.34 289.25,-224.34 289.25,-198.06 289.25,-198.06 289.25,-192.06 295.25,-186.06 301.25,-186.06 301.25,-186.06 536.48,-186.06 536.48,-186.06 542.48,-186.06 548.48,-192.06 548.48,-198.06 548.48,-198.06 548.48,-224.34 548.48,-224.34 548.48,-230.34 542.48,-236.34 536.48,-236.34" />
+<text xml:space="preserve" text-anchor="middle" x="418.87" y="-215.35" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3b · Register native LSP commands</text>
+<text xml:space="preserve" text-anchor="middle" x="418.87" y="-198.85" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">OpenCode and Claude Code</text>
 </g>
 
 <g id="language-tools--node6" class="node">
 <title>provision</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M757,-220C757,-220 567,-220 567,-220 561,-220 555,-214 555,-208 555,-208 555,-186 555,-186 555,-180 561,-174 567,-174 567,-174 757,-174 757,-174 763,-174 769,-180 769,-186 769,-186 769,-208 769,-208 769,-214 763,-220 757,-220" />
-<text text-anchor="middle" x="662" y="-200.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3c · Check local executables</text>
-<text text-anchor="middle" x="662" y="-186.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">sage.py lsp CLIENT</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M771.98,-236.34C771.98,-236.34 581.75,-236.34 581.75,-236.34 575.75,-236.34 569.75,-230.34 569.75,-224.34 569.75,-224.34 569.75,-198.06 569.75,-198.06 569.75,-192.06 575.75,-186.06 581.75,-186.06 581.75,-186.06 771.98,-186.06 771.98,-186.06 777.98,-186.06 783.98,-192.06 783.98,-198.06 783.98,-198.06 783.98,-224.34 783.98,-224.34 783.98,-230.34 777.98,-236.34 771.98,-236.34" />
+<text xml:space="preserve" text-anchor="middle" x="676.87" y="-215.35" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">3c · Check local executables</text>
+<text xml:space="preserve" text-anchor="middle" x="676.87" y="-198.85" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">sage.py lsp CLIENT</text>
 </g>
 
 <g id="language-tools--node7" class="node">
 <title>use</title>
-<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M253,-133C253,-133 17,-133 17,-133 11,-133 5,-127 5,-121 5,-121 5,-99 5,-99 5,-93 11,-87 17,-87 17,-87 253,-87 253,-87 259,-87 265,-93 265,-99 265,-99 265,-121 265,-121 265,-127 259,-133 253,-133" />
-<text text-anchor="middle" x="135" y="-113.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4a · Invoke an enabled MCP service</text>
-<text text-anchor="middle" x="135" y="-99.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Documentation or semantic tools</text>
+<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M252.86,-143.31C252.86,-143.31 16.88,-143.31 16.88,-143.31 10.88,-143.31 4.88,-137.31 4.88,-131.31 4.88,-131.31 4.88,-105.03 4.88,-105.03 4.88,-99.03 10.88,-93.03 16.88,-93.03 16.88,-93.03 252.86,-93.03 252.86,-93.03 258.86,-93.03 264.86,-99.03 264.86,-105.03 264.86,-105.03 264.86,-131.31 264.86,-131.31 264.86,-137.31 258.86,-143.31 252.86,-143.31" />
+<text xml:space="preserve" text-anchor="middle" x="134.87" y="-122.32" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4a · Invoke an enabled MCP service</text>
+<text xml:space="preserve" text-anchor="middle" x="134.87" y="-105.82" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Documentation or semantic tools</text>
 </g>
 
 <g id="language-tools--node8" class="node">
 <title>ready</title>
-<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M785.5,-133C785.5,-133 552.5,-133 552.5,-133 546.5,-133 540.5,-127 540.5,-121 540.5,-121 540.5,-99 540.5,-99 540.5,-93 546.5,-87 552.5,-87 552.5,-87 785.5,-87 785.5,-87 791.5,-87 797.5,-93 797.5,-99 797.5,-99 797.5,-121 797.5,-121 797.5,-127 791.5,-133 785.5,-133" />
-<text text-anchor="middle" x="669" y="-113.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4b · Make the executable available</text>
-<text text-anchor="middle" x="669" y="-99.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Use PATH or request installation</text>
+<path fill="#eff5f7" stroke="#52737d" stroke-width="1.2" d="M793.36,-143.31C793.36,-143.31 560.38,-143.31 560.38,-143.31 554.38,-143.31 548.38,-137.31 548.38,-131.31 548.38,-131.31 548.38,-105.03 548.38,-105.03 548.38,-99.03 554.38,-93.03 560.38,-93.03 560.38,-93.03 793.36,-93.03 793.36,-93.03 799.36,-93.03 805.36,-99.03 805.36,-105.03 805.36,-105.03 805.36,-131.31 805.36,-131.31 805.36,-137.31 799.36,-143.31 793.36,-143.31" />
+<text xml:space="preserve" text-anchor="middle" x="676.87" y="-122.32" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">4b · Make the executable available</text>
+<text xml:space="preserve" text-anchor="middle" x="676.87" y="-105.82" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Use PATH or request installation</text>
 </g>
 
 <g id="language-tools--node9" class="node">
 <title>lang</title>
-<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M552,-46C552,-46 300,-46 300,-46 294,-46 288,-40 288,-34 288,-34 288,-12 288,-12 288,-6 294,0 300,0 300,0 552,0 552,0 558,0 564,-6 564,-12 564,-12 564,-34 564,-34 564,-40 558,-46 552,-46" />
-<text text-anchor="middle" x="426" y="-26.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5 · Open a matching file in OpenCode</text>
-<text text-anchor="middle" x="426" y="-12.6" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">Start its registered language server</text>
+<path fill="#dcebf8" stroke="#52737d" stroke-width="1.2" d="M559.11,-50.28C559.11,-50.28 312.62,-50.28 312.62,-50.28 306.62,-50.28 300.62,-44.28 300.62,-38.28 300.62,-38.28 300.62,-12 300.62,-12 300.62,-6 306.62,0 312.62,0 312.62,0 559.11,0 559.11,0 565.11,0 571.11,-6 571.11,-12 571.11,-12 571.11,-38.28 571.11,-38.28 571.11,-44.28 565.11,-50.28 559.11,-50.28" />
+<text xml:space="preserve" text-anchor="middle" x="435.87" y="-29.29" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">5 · Open a matching file</text>
+<text xml:space="preserve" text-anchor="middle" x="435.87" y="-12.79" font-family="Helvetica,sans-Serif" font-size="13.00" fill="#173341">The client starts its registered server</text>
 </g>
 </g>
-</svg></div><footer><a href="language-tools.dot">Editable DOT</a> <a href="language-tools.svg">Full-size SVG</a> <a href="../../library/mcp/servers.json">MCP definitions</a> <a href="../../library/lsp/servers.json">LSP definitions</a> <a href="../../library/lsp/provision.py">Executable provisioning</a> <a href="../../tests/smoke_lsp.py">LSP handshake checks</a></footer></section></main></html>
+</svg></div><footer><a href="language-tools.dot">Editable DOT</a> <a href="language-tools.svg">Full-size SVG</a> <a href="../../library/mcp/servers.json">MCP definitions</a> <a href="../../library/lsp/servers.json">LSP definitions</a> <a href="../../clients/claude/languages.json">Claude Code language IDs</a> <a href="../../library/lsp/provision.py">Executable provisioning</a> <a href="../../tests/smoke_lsp.py">LSP handshake checks</a></footer></section></main></html>

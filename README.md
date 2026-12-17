@@ -1,6 +1,6 @@
 # SAGE
 
-SAGE gives Codex, OpenCode and Antigravity a shared library of skills, MCP services and language-server definitions. A small profile selects the capabilities each client uses. The native client controls its agents, models, delegation and permissions.
+SAGE gives Codex, OpenCode, Antigravity and Claude Code a shared library of skills, MCP services and language-server definitions. A small profile selects the capabilities each client uses. The native client controls its agents, models, delegation and permissions.
 
 [Browse the functional index](library/INDEX.md) · [Find token-saving tools](library/INDEX.md#token-savings-and-context) · [Follow the numbered architecture](docs/architecture/README.md)
 
@@ -8,7 +8,7 @@ SAGE gives Codex, OpenCode and Antigravity a shared library of skills, MCP servi
 
 ## Find a capability
 
-The index links each capability to its implementation, explains when to use it and shows its status in all three profiles. For example, the token savings group covers targeted retrieval, shorter tool output and checkpoints for long sessions.
+The index links each capability to its implementation, explains when to use it and shows its status in every client profile. For example, the token savings group covers targeted retrieval, shorter tool output and checkpoints for long sessions.
 
 ```sh
 python3 sage.py index token saving
@@ -17,7 +17,7 @@ python3 sage.py index language --client opencode
 python3 sage.py show codex
 ```
 
-Core skills are available at startup. Catalog skills can match a workspace or a prompt. Entries marked **explicit** require a direct request. For example, “Stress-test this plan” selects `red-team`. “Run a design interview” selects `grill-with-docs` and its two companion skills. MCP services can be enabled by default or offered as explicit opt-ins. OpenCode uses native LSP registrations. Codex and Antigravity can provision the selected executables and use Serena with its own project language settings.
+Core skills are available at startup. Catalog skills can match a workspace or a prompt. Entries marked **explicit** require a direct request. For example, “Stress-test this plan” selects `red-team`. “Run a design interview” selects `grill-with-docs` and its two companion skills. MCP services can be enabled by default or offered as explicit opt-ins. OpenCode and Claude Code use native LSP registrations. Codex and Antigravity can provision the selected executables and use Serena with its own project language settings.
 
 ## Install
 
@@ -30,7 +30,7 @@ python3 sage.py install codex
 python3 sage.py doctor codex
 ```
 
-Replace `codex` with `opencode` or `antigravity` to activate that client. Restart it after activation. To try an install in isolation, supply `--home /path/to/test-home` to both `install` and `doctor`. Each install prints a private restore journal. Run `python3 sage.py restore /path/to/journal.json` to return the affected files to their previous state.
+Replace `codex` with `opencode`, `antigravity` or `claude` to activate that client. Restart it after activation. To try an install in isolation, supply `--home /path/to/test-home` to both `install` and `doctor`. Each install prints a private restore journal. Run `python3 sage.py restore /path/to/journal.json` to return the affected files to their previous state.
 
 | Option | Effect |
 | --- | --- |
@@ -40,6 +40,8 @@ Replace `codex` with `opencode` or `antigravity` to activate that client. Restar
 | `lsp CLIENT --install --prefix PATH` | Provision selected language servers under a prefix. Put its `bin/` on the client's PATH. |
 | `install opencode --base-url URL` | Explicitly select the local OpenAI-compatible provider defaults for a fresh configuration. `--key` supplies its key. |
 | `python3 library/scripts/install_rtk.py --client CLIENT` | Install the optional pinned RTK terminal-output filter. |
+
+Claude Code activation leaves `settings.json` and `~/.claude.json` unchanged. Skills link into `~/.claude/skills` and `~/.claude/skills-catalog`, and the guidance block goes into `~/.claude/CLAUDE.md`. The router hooks, MCP servers, language servers and the `/sage:review`, `/sage:red-team`, `/sage:grill-with-docs` and `/sage:doctor` commands form a local plugin that Claude Code loads as `sage@skills-dir`. Inspect it with `claude plugin details sage@skills-dir`, and pause it with `claude plugin disable sage@skills-dir`. [Claude Code plugins](https://code.claude.com/docs/en/plugins-reference)
 
 ## Tune and maintain
 
@@ -56,4 +58,4 @@ The checkout contains ordinary files. OpenCode's native skill editor reads start
 
 For an existing deployment, rerun `install` once after updating the checkout to this layout. An upgrade uses the install journals to retire earlier agent overrides and recover any personal agent files they replaced. If you restore a journal that points to older source paths, use the corresponding checkout revision to resolve those paths.
 
-After editing a capability or profile, run `python3 sage.py sync` to refresh the index and `python3 sage.py check` to validate selections, detect duplicate registrations and verify package integrity. Run `python3 sage.py eval-routing` to replay the labeled requests against all three profiles. [Routing evaluations](evals/README.md) · [Architecture and verification](docs/architecture/README.md)
+After editing a capability or profile, run `python3 sage.py sync` to refresh the index and `python3 sage.py check` to validate selections, detect duplicate registrations and verify package integrity. Run `python3 sage.py eval-routing` to replay the labeled requests against every profile. [Routing evaluations](evals/README.md) · [Architecture and verification](docs/architecture/README.md)

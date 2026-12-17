@@ -12,7 +12,7 @@ Measure correctness first, then tool calls, wall time, context use, and unexpect
 mutations. Validate output artifacts rather than scoring confident explanations.
 For acquisition, inspect the instructions and bundled executables, source revision,
 license, maintenance, and required data access. Stars alone do not prove quality.
-Use the built-in skill-creator/installer for actual Codex skill work when available.
+Use a client's built-in skill-creator or installer for its native skill work when available.
 Record the outcome and limitations, including null results. Keep only additions
 with a demonstrated capability or clear workflow benefit; do not call a larger
 catalog smarter without evidence.

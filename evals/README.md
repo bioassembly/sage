@@ -4,7 +4,7 @@ Use the same fixtures, client, model and settings to compare two profiles. Recor
 
 ## Catalog routing
 
-Run `python3 sage.py eval-routing` for all three profiles or append one client name. The suite builds temporary workspaces, compiles the selected profile and runs its shipped workspace and prompt matchers. OpenCode uses Node.js 24 or newer. Each case specifies the exact set of catalog skills a fresh session should surface, including companions. A mismatch prints the missing and unexpected names and exits with status 1. [Labeled requests and workspaces](routing.json)
+Run `python3 sage.py eval-routing` for every profile or append one client name. The suite builds temporary workspaces, compiles the selected profile and runs its shipped workspace and prompt matchers. OpenCode uses Node.js 24 or newer. Each case specifies the exact set of catalog skills a fresh session should surface, including companions. A mismatch prints the missing and unexpected names and exits with status 1. [Labeled requests and workspaces](routing.json)
 
 Add both a matching request and a plausible near miss when tuning a route. Use the model-run protocol below to measure task success, latency and token use.
 

@@ -58,6 +58,10 @@
           "path": "../../clients/codex/installer.py"
         },
         {
+          "label": "Claude Code installer",
+          "path": "../../clients/claude/installer.py"
+        },
+        {
           "label": "JSON client installer",
           "path": "../../library/scripts/install_client.py"
         },
@@ -74,7 +78,7 @@
     {
       "id": "routing",
       "title": "Discover skills during a session",
-      "description": "The default install exposes core skills at launch. Each client routes bounded workspace signals and user prompt prose. Explicit skill requests can activate companions. Codex restores active skill hints after compaction.",
+      "description": "The default install exposes core skills at launch. Each client routes bounded workspace signals and user prompt prose. Explicit skill requests can activate companions. Codex and Claude Code restore active skill hints after compaction.",
       "evidence": [
         {
           "label": "Match rules",
@@ -91,13 +95,17 @@
         {
           "label": "OpenCode plugin",
           "path": "../../clients/opencode/router.ts"
+        },
+        {
+          "label": "Claude Code command example",
+          "path": "../../clients/claude/commands/review/SKILL.md"
         }
       ]
     },
     {
       "id": "language-tools",
       "title": "Use MCP services and language servers",
-      "description": "Follow the MCP or LSP branch for the capability you need. OpenCode starts a configured LSP for matching files. Codex and Antigravity can provision executables and use Serena when enabled. Serena reads its own project language settings.",
+      "description": "Follow the MCP or LSP branch for the capability you need. OpenCode and Claude Code start a configured LSP for matching files. Codex and Antigravity can provision executables and use Serena when enabled. Serena reads its own project language settings.",
       "evidence": [
         {
           "label": "MCP definitions",
@@ -106,6 +114,10 @@
         {
           "label": "LSP definitions",
           "path": "../../library/lsp/servers.json"
+        },
+        {
+          "label": "Claude Code language IDs",
+          "path": "../../clients/claude/languages.json"
         },
         {
           "label": "Executable provisioning",
