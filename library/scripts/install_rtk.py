@@ -184,6 +184,30 @@ def install_native(binary_data, config_home, bin_dir, version, client):
                     plans[config_home / 'plugins/rtk' / source.relative_to(generated)] = harness.snapshot(source)
             if not (generated / 'plugin.json').is_file() or not (generated / 'hooks.json').is_file():
                 raise ValueError('Upstream Antigravity plugin generation failed')
+        elif client == 'claude':
+            # Stage upstream init in a scratch home, then ship its hook as a local skills-dir plugin.
+            staged = root / 'home/.claude'
+            staged.mkdir(parents=True)
+            stage_env = {k: v for k, v in env.items() if k != 'CLAUDE_CONFIG_DIR'}
+            subprocess.run([str(executable), 'init', '-g', '--auto-patch'], env={**stage_env, 'HOME': str(staged.parent)},
+                           cwd=root, input='', capture_output=True, text=True, check=True, timeout=30)
+            groups = json.loads((staged / 'settings.json').read_text()).get('hooks', {}).get('PreToolUse', [])
+            found = False
+            for group in groups:
+                for hook in group.get('hooks', []):
+                    if shlex.split(hook.get('command', '')) == ['rtk', 'hook', 'claude']:
+                        hook['command'] = shlex.join([str(binary), 'hook', 'claude'])
+                        found = True
+            if not found or not (staged / 'RTK.md').is_file():
+                raise ValueError('Upstream init did not produce the expected Claude Code hook')
+            plugin = config_home / 'skills/rtk'
+            awareness = [{'hooks': [{'type': 'command', 'command': 'cat "${CLAUDE_PLUGIN_ROOT}/RTK.md"'}]}]
+            for path, value in ((plugin / '.claude-plugin/plugin.json', {
+                    'name': 'rtk', 'version': version, 'license': 'Apache-2.0',
+                    'description': 'RTK terminal-output filtering for Claude Code Bash commands.'}),
+                    (plugin / 'hooks/hooks.json', {'hooks': {'PreToolUse': groups, 'SessionStart': awareness}})):
+                plans[path] = harness.file_state(json.dumps(value, indent=2) + '\n', 0o644)
+            plans[plugin / 'RTK.md'] = harness.file_state((staged / 'RTK.md').read_text(), 0o644)
         else:
             source = harness.REPO / 'runtime/rtk/opencode/rtk.ts'
             info = json.loads((harness.REPO / 'third_party/lock.json').read_text())['rtk']['integrations']['opencode']
@@ -217,7 +241,7 @@ def install_native(binary_data, config_home, bin_dir, version, client):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--client', choices=['codex', 'antigravity', 'opencode'], default='codex')
+    parser.add_argument('--client', choices=['codex', 'antigravity', 'opencode', 'claude'], default='codex')
     parser.add_argument('--config-home', type=Path)
     parser.add_argument('--codex-home', type=Path, default=Path(os.environ.get('CODEX_HOME', str(Path.home() / '.codex'))))
     parser.add_argument('--bin-dir', type=Path, default=Path.home() / '.local/bin')
@@ -232,7 +256,9 @@ def main() -> None:
     if args.client == 'codex':
         install(binary_data, args.config_home or args.codex_home, args.bin_dir, lock['version'])
     else:
-        config_home = args.config_home or Path.home() / ('.config/opencode' if args.client == 'opencode' else '.gemini/config')
+        config_home = args.config_home or {
+            'opencode': Path.home() / '.config/opencode', 'antigravity': Path.home() / '.gemini/config',
+            'claude': Path(os.environ.get('CLAUDE_CONFIG_DIR') or Path.home() / '.claude')}[args.client]
         install_native(binary_data, config_home, args.bin_dir, lock['version'], args.client)
 
 

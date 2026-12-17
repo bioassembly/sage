@@ -22,7 +22,7 @@ def availability(kind, name, plan, client):
     if kind == 'tool':
         if name == 'token-audit':
             return 'Manual' if client == 'codex' else '—'
-        return 'Optional' if client != 'claude' else '—'
+        return 'Optional'
     if kind == 'lsp':
         return ('Native' if client in ('opencode', 'claude') else 'Provision') if name in plan['lsp'] else '—'
     if kind == 'mcp':

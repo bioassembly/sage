@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+import shlex
 import sys
 import tarfile
 import tempfile
@@ -97,6 +98,36 @@ agents.write_text(text)
         with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
             install_rtk.verify_archive(data, '0' * 64)
         self.assertEqual(install_rtk.verify_archive(data, hashlib.sha256(data).hexdigest()), b'bin')
+
+
+class ClaudeRtkTests(unittest.TestCase):
+    def test_claude_hook_ships_as_a_local_plugin_and_restores(self):
+        fixture = (f'#!{sys.executable}\n' + '''import json,os,pathlib,sys
+if '--version' in sys.argv:
+ print('rtk 1.2.0');sys.exit(0)
+home=pathlib.Path(os.environ['HOME'])/'.claude'
+(home/'settings.json').write_text(json.dumps({'hooks':{'PreToolUse':[{'matcher':'Bash','hooks':[{'type':'command','command':'rtk hook claude'}]}]}}))
+(home/'RTK.md').write_text('# Command output')
+(home/'CLAUDE.md').write_text('@RTK.md')
+''').encode()
+        with tempfile.TemporaryDirectory(prefix='sage rtk claude ') as tmp, \
+                patch('sys.stdout', new_callable=io.StringIO):
+            config, bin_dir = Path(tmp) / '.claude', Path(tmp) / 'bin'
+            config.mkdir()
+            (config / 'settings.json').write_text('{"model": "chosen"}')
+            (config / 'CLAUDE.md').write_text('Personal note.\n')
+            backup = install_rtk.install_native(fixture, config, bin_dir, '1.2.0', 'claude')
+            plugin = config / 'skills/rtk'
+            hooks = json.loads((plugin / 'hooks/hooks.json').read_text())['hooks']
+            self.assertEqual(shlex.split(hooks['PreToolUse'][0]['hooks'][0]['command']), [str(bin_dir / 'rtk'), 'hook', 'claude'])
+            self.assertIn('RTK.md', hooks['SessionStart'][0]['hooks'][0]['command'])
+            self.assertEqual(json.loads((plugin / '.claude-plugin/plugin.json').read_text())['name'], 'rtk')
+            self.assertEqual((plugin / 'RTK.md').read_text(), '# Command output')
+            self.assertEqual((config / 'settings.json').read_text(), '{"model": "chosen"}')
+            self.assertEqual((config / 'CLAUDE.md').read_text(), 'Personal note.\n')
+            harness.restore(backup)
+            self.assertFalse((plugin / 'hooks/hooks.json').exists())
+            self.assertFalse((bin_dir / 'rtk').exists())
 
 
 if __name__ == '__main__':

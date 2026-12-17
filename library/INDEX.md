@@ -32,7 +32,7 @@
 | Skill | [token-efficiency](skills/token-efficiency/SKILL.md) | Measure token use and reduce excess context with targeted retrieval and bounded output. | Catalog | Catalog | Catalog | Catalog |
 | Skill | [ponytail](skills/ponytail/SKILL.md) | Keep implementation and responses small enough for the task. | Core | Core | Core | Core |
 | Skill | [checkpoint](skills/checkpoint/SKILL.md) | Save the state needed to resume after compaction or interruption. | Core | Core | Core | Core |
-| Tool | [rtk](scripts/install_rtk.py) | Filter repetitive terminal output before it enters the model context. | Optional | Optional | Optional | — |
+| Tool | [rtk](scripts/install_rtk.py) | Filter repetitive terminal output before it enters the model context. | Optional | Optional | Optional | Optional |
 | Tool | [token-audit](scripts/token_audit.py) | Measure input, cached input, output and reasoning tokens in local Codex session logs. | Manual | — | — | — |
 
 ## Planning and design
