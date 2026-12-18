@@ -244,9 +244,19 @@ def route_hook(payload: dict, client: str, prompt_only: bool, script_path: Path)
         rules = enabled_codex_rules(catalog_dir, rules)
     if not rules:
         return {}
+    if client == 'antigravity' and prompt_only:
+        invocation_num = payload.get('invocationNum')
+        if isinstance(invocation_num, int) and invocation_num > 0:
+            return {}
     target_base = catalog_dir.parent
-    common = payload.get('common') or {}
-    conv_id = common.get('conversationId') or payload.get('session_id') or payload.get('sessionId') or ''
+    common = payload.get('common') if isinstance(payload.get('common'), dict) else {}
+    conv_id = (
+        common.get('conversationId')
+        or payload.get('conversationId')
+        or payload.get('session_id')
+        or payload.get('sessionId')
+        or ''
+    )
     sfile = target_base / 'sage/router-state' / f'{digest(conv_id)}.json' if conv_id else None
     state_data = {}
     if sfile and sfile.is_file():
@@ -265,19 +275,25 @@ def route_hook(payload: dict, client: str, prompt_only: bool, script_path: Path)
     sent = set(state_data.get('skills', []))
     intro_sent = bool(state_data.get('intro'))
 
-    raw_roots = list(common.get('workspacePaths') or [])
+    raw_roots = list(common.get('workspacePaths') or payload.get('workspacePaths') or [])
     cwd = common.get('cwd') or payload.get('cwd')
     if cwd:
         raw_roots.append(cwd)
     roots = [Path(p) for p in raw_roots if isinstance(p, str) and p]
     workspace = digest(sorted({str(p) for p in roots}))
-    prompt_text = common.get('lastUserInput') or payload.get('prompt') or payload.get('user_prompt') or ''
+    prompt_text = (
+        common.get('lastUserInput')
+        or payload.get('lastUserInput')
+        or payload.get('prompt')
+        or payload.get('user_prompt')
+        or ''
+    )
     if client == 'claude':
         # Plugin commands arrive as /sage:<name>; route them like a direct /<name> request.
         prompt_text = re.sub(r'^(\s*)/sage:', r'\1/', prompt_text)
     prompt_skills, explicit = select_prompt(prompt_text, rules)
     active = prompt_skills if prompt_text else previous_active
-    turn = payload.get('turn_id') or common.get('turnId')
+    turn = payload.get('turn_id') or payload.get('turnId') or common.get('turnId')
     if not turn and client == 'claude' and prompt_only:
         turn = time.time_ns()  # Claude Code runs this hook once per submitted prompt.
     previous_request = state_data.get('request')

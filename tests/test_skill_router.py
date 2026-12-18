@@ -182,6 +182,59 @@ class SkillRoutingTests(unittest.TestCase):
         link.write_text('nextflow')
         self.assertEqual(route_skills.match_workspace([workspace], self.routing['rules']), ['nextflow', 'fair-data'])
 
+    def test_antigravity_top_level_fields_dedup_and_skip_followup_invocations(self):
+        workspace = self.root / 'ag-proj'
+        workspace.mkdir()
+        (workspace / 'main.nf').touch()
+        hook = self.root / 'plugins/sage-skill-router/route_skills.py'
+        hook.parent.mkdir(parents=True, exist_ok=True)
+        hook.write_text('#!/usr/bin/env python3\n')
+
+        first = route_skills.route_hook(
+            {
+                'conversationId': 'ag-top-1',
+                'workspacePaths': [str(workspace)],
+                'lastUserInput': '',
+                'invocationNum': 0,
+            },
+            'antigravity',
+            True,
+            hook,
+        )
+        msg1 = first['injectSteps'][0]['systemMessage']['systemMessage']
+        self.assertIn('nextflow', msg1)
+        self.assertIn('[SAGE On-Demand Catalog]', msg1)
+
+        # Follow-up model calls inside the same turn must short-circuit cleanly.
+        followup = route_skills.route_hook(
+            {
+                'conversationId': 'ag-top-1',
+                'workspacePaths': [str(workspace)],
+                'lastUserInput': 'redact this pdf',
+                'invocationNum': 1,
+            },
+            'antigravity',
+            True,
+            hook,
+        )
+        self.assertEqual(followup, {})
+
+        # Next user turn (invocationNum=0) routes new prompt skill without re-sending intro.
+        next_turn = route_skills.route_hook(
+            {
+                'conversationId': 'ag-top-1',
+                'workspacePaths': [str(workspace)],
+                'lastUserInput': 'redact this pdf',
+                'invocationNum': 0,
+            },
+            'antigravity',
+            True,
+            hook,
+        )
+        msg2 = next_turn['injectSteps'][0]['systemMessage']['systemMessage']
+        self.assertIn('pdf-edit', msg2)
+        self.assertNotIn('[SAGE On-Demand Catalog]', msg2)
+
 
 if __name__ == '__main__':
     unittest.main()
