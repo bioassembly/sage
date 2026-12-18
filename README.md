@@ -53,6 +53,7 @@ Claude Code activation leaves `settings.json` and `~/.claude.json` unchanged. Sk
 | [MCP services](library/mcp/servers.json) and [language servers](library/lsp/servers.json) | Edit native transports, commands, extensions and package pins. |
 | [Optional specialist briefs](library/agents/) | Read a brief in the current session or supply it to a native agent of your choice. Briefs are plain Markdown and activate manually. |
 | [Evaluation cases](evals/README.md) | Compare a profile change on a fixed workload. |
+| [Benchmarks](benchmarks/README.md) | Measure a change with real model runs before keeping it. Each study records its method, results and spend. |
 
 The checkout contains ordinary files. OpenCode's native skill editor reads startup skills directly from the library. Catalog paths and the other clients use links in the client home. Keep the checkout at a stable path and rerun installation after changing selections or moving it. For machine-local skill packages, use the ignored `clients/<client>/skills.local/<name>/` overlay.
 
