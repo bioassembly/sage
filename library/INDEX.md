@@ -86,7 +86,7 @@
 | Skill | [sage-overnight](skills/sage-overnight/SKILL.md) | Run an extended investigation with checkpoints and stopping conditions. | Catalog | Catalog | Catalog | Catalog |
 | Skill | [sage-pdf-editing](skills/sage-pdf-editing/SKILL.md) | Apply localized PDF changes and verify the rendered result. | Catalog | Catalog | Catalog | Catalog |
 | Skill | [sage-web-scraping](skills/sage-web-scraping/SKILL.md) | Collect web data with bounded requests and validate the extracted records. | Catalog | Catalog | Catalog | Catalog |
-| MCP | [context7](mcp/servers.json) | Look up version-specific library and framework documentation. | Optional | Default | Default | Default |
+| MCP | [context7](mcp/servers.json) | Look up version-specific library and framework documentation. | Optional | Default | Default | Optional |
 | MCP | [deepwiki](mcp/servers.json) | Explore indexed public repository documentation and architecture. | Optional | Optional | Optional | Optional |
 
 ## Git and repository maintenance

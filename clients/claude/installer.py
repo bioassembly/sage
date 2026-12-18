@@ -162,7 +162,7 @@ def doctor(args: argparse.Namespace) -> None:
     for name, key in (('.mcp.json', 'mcpServers'), ('.lsp.json', None)):
         path = plugin / name
         data = json.loads(path.read_text()) if path.is_file() else {}
-        servers[name] = list(data[key] if key else data)
+        servers[name] = list(data.get(key, {}) if key else data)
     if (plugin / 'hooks/hooks.json').is_file():
         hook = subprocess.run(['python3', str(plugin / 'route_skills.py'), '--client', 'claude', '--prompt'],
                               input='{}', capture_output=True, text=True, timeout=15)

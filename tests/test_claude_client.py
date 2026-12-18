@@ -50,8 +50,7 @@ class ClaudeInstallTests(unittest.TestCase):
         self.assertFalse((self.target / 'skills/sage-review').exists())
         plugin = self.target / 'skills/sage'
         self.assertEqual(json.loads((plugin / '.claude-plugin/plugin.json').read_text())['name'], 'sage')
-        mcp = json.loads((plugin / '.mcp.json').read_text())['mcpServers']
-        self.assertEqual(mcp['context7'], {'type': 'http', 'url': 'https://mcp.context7.com/mcp', 'timeout': 60000})
+        self.assertFalse((plugin / '.mcp.json').exists())  # MCP servers are opt-ins for Claude Code.
         self.assertEqual(set(json.loads((plugin / '.lsp.json').read_text())), set(plan['lsp']))
         self.assertIn(str(profiles.ROOT), (plugin / 'skills/doctor/SKILL.md').read_text())
         self.assertIn('Personal note.', self.memory.read_text())
@@ -65,12 +64,13 @@ class ClaudeInstallTests(unittest.TestCase):
         self.assertFalse((plugin / '.mcp.json').exists())
 
     def test_reinstall_is_idempotent_and_keeps_optional_mcp_choices(self):
-        first = self.install(mcp=['serena'])
+        first = self.install(mcp=['context7', 'serena'])
         memory = self.memory.read_bytes()
         second = self.install()
         self.assertEqual(self.memory.read_bytes(), memory)
         servers = json.loads((self.target / 'skills/sage/.mcp.json').read_text())['mcpServers']
         self.assertEqual(list(servers), ['context7', 'serena'])
+        self.assertEqual(servers['context7'], {'type': 'http', 'url': 'https://mcp.context7.com/mcp', 'timeout': 60000})
         self.assertIn('claude-code', servers['serena']['args'])
         client_state.restore(second)
         client_state.restore(first)
@@ -124,7 +124,7 @@ class ClaudeInstallTests(unittest.TestCase):
         self.memory.write_text(self.memory.read_text().replace('Search paths', 'Search'))
         with self.assertRaisesRegex(ValueError, 'out of date'):
             installer.doctor(argparse.Namespace(home=self.home, native=False))
-        (self.target / 'skills/sage/.mcp.json').write_text('{}')
+        (self.target / 'skills/sage/.lsp.json').write_text('{}')
         with self.assertRaisesRegex(ValueError, 'changed or missing'):
             installer.doctor(argparse.Namespace(home=self.home, native=False))
 

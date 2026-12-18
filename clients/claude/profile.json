@@ -1,8 +1,7 @@
 {
-  "mcp": [
-    "context7"
-  ],
+  "mcp": [],
   "optional_mcp": [
+    "context7",
     "deepwiki",
     "serena",
     "rea"
